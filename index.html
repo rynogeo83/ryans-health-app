@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Ryan's Health App</title>
+
+  <!-- iOS Progressive Web App (PWA) Metadata -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ryan's Health" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- Crisp SVG Fallback Icon (Immediately replaced with 180x180 PNG by inline script below) -->
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Cpath d='M90 132c-3-2.5-42-28-42-56 0-16 12-28 26-28 9 0 14 5 16 10 2-5 7-10 16-10 14 0 26 12 26 28 0 28-39 53.5-42 56z' fill='none' stroke='%2310b981' stroke-width='9' stroke-linejoin='round'/%3E%3Cpath d='M52 84h20l9-18 12 34 10-20h25' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link id="apple-icon-link" rel="apple-touch-icon" sizes="180x180" href="" />
+
+  <!-- Immediate Inline Script: Generate Crisp 180x180 PNG iOS App Icon -->
+  <script>
+    (function generateAppIcon() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 180;
+        c.height = 180;
+        const ctx = c.getContext('2d');
+
+        // Navy gradient background
+        const bg = ctx.createLinearGradient(0, 0, 180, 180);
+        bg.addColorStop(0, '#0f172a');
+        bg.addColorStop(1, '#1e293b');
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(0, 0, 180, 180, 38) : ctx.rect(0, 0, 180, 180);
+        ctx.fill();
+
+        // Subtle radial glow
+        const glow = ctx.createRadialGradient(90, 86, 8, 90, 86, 78);
+        glow.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+        glow.addColorStop(0.6, 'rgba(16, 185, 129, 0.10)');
+        glow.addColorStop(1, 'rgba(15, 23, 42, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 180, 180);
+
+        // Heart outline (emerald to cyan)
+        const hGrad = ctx.createLinearGradient(42, 46, 138, 134);
+        hGrad.addColorStop(0, '#10b981');
+        hGrad.addColorStop(1, '#38bdf8');
+        ctx.strokeStyle = hGrad;
+        ctx.lineWidth = 9;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(90, 132);
+        ctx.bezierCurveTo(44, 102, 42, 68, 56, 54);
+        ctx.bezierCurveTo(68, 42, 84, 48, 90, 60);
+        ctx.bezierCurveTo(96, 48, 112, 42, 124, 54);
+        ctx.bezierCurveTo(138, 68, 136, 102, 90, 132);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Pulse line
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 6.5;
+        ctx.beginPath();
+        ctx.moveTo(46, 88);
+        ctx.lineTo(68, 88);
+        ctx.lineTo(78, 68);
+        ctx.lineTo(92, 106);
+        ctx.lineTo(103, 80);
+        ctx.lineTo(112, 88);
+        ctx.lineTo(134, 88);
+        ctx.stroke();
+
+        // Subtle "R" monogram at bottom right
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.85)';
+        ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('R', 156, 156);
+
+        const pngUrl = c.toDataURL('image/png');
+        window.__RYAN_APP_ICON_PNG__ = pngUrl;
+        const appleLink = document.getElementById('apple-icon-link');
+        const favLink = document.getElementById('favicon-link');
+        if (appleLink) appleLink.href = pngUrl;
+        if (favLink) {
+          favLink.type = 'image/png';
+          favLink.href = pngUrl;
+        }
+      } catch (e) {
+        console.warn('Icon generation fallback:', e);
+      }
+    })();
+  </script>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET (Zero external CSS dependencies, instant offline)
+       ========================================================================= */
+    :root {
+      --navy-950: #090f1d;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-800: #1e293b;
+      --ocean-600: #0284c7;
+      --ocean-500: #0ea5e9;
+      --ocean-400: #38bdf8;
+      --ocean-50: #f0f9ff;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-50: #ecfdf5;
+      --amber-600: #d97706;
+      --amber-500: #f59e0b;
+      --amber-50: #fffbeb;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: #e2e8f0;
+      color: var(--navy-900);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+    }
+
+    /* App Shell: Full-bleed on iPhone, framed phone preview on desktop */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--slate-50);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .app-shell {
+        height: min(880px, calc(100dvh - 32px));
+        border-radius: 36px;
+        border: 8px solid var(--navy-900);
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      }
+    }
+
+    /* Sticky Top Header with iOS Safe Area */
+    .app-header {
+      background: var(--navy-900);
+      color: #fff;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px;
+      flex-shrink: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald-500);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-date {
+      font-size: 11px;
+      color: var(--slate-400);
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--navy-800);
+      color: var(--slate-300);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+    }
+
+    .sync-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--slate-400);
+    }
+    .sync-pill.synced .dot { background: var(--emerald-500); }
+    .sync-pill.syncing .dot { background: var(--ocean-400); animation: pulse 1s infinite; }
+    .sync-pill.error .dot { background: var(--amber-500); }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--navy-800);
+      color: var(--slate-200);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn:hover { background: var(--navy-700); }
+
+    /* Main Scrollable Content */
+    .main-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 14px calc(86px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .main-scroll::-webkit-scrollbar { display: none; }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--slate-200);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      z-index: 25;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border: none;
+      background: transparent;
+      border-radius: 12px;
+      color: var(--slate-500);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-btn.active {
+      color: var(--ocean-600);
+      background: var(--ocean-50);
+      font-weight: 700;
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-navy {
+      background: linear-gradient(145deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--slate-500);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .card-navy .card-sub { color: var(--slate-300); }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-emerald { background: var(--emerald-50); color: var(--emerald-600); }
+    .badge-ocean { background: var(--ocean-50); color: var(--ocean-600); }
+    .badge-amber { background: var(--amber-50); color: var(--amber-600); }
+    .badge-slate { background: var(--slate-100); color: var(--slate-600); }
+    .badge-navy { background: rgba(56, 189, 248, 0.16); color: var(--ocean-400); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s, opacity 0.15s;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .btn-full { width: 100%; }
+
+    .btn-primary { background: var(--ocean-600); color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-emerald { background: var(--emerald-500); color: #fff; }
+    .btn-emerald:hover { background: var(--emerald-600); }
+    .btn-navy { background: var(--navy-900); color: #fff; }
+    .btn-navy:hover { background: var(--navy-800); }
+    .btn-amber { background: var(--amber-500); color: #fff; }
+    .btn-soft { background: var(--slate-100); color: var(--navy-900); }
+    .btn-soft:hover { background: var(--slate-200); }
+    .btn-ghost-dark { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.14); }
+
+    /* Progress Bars */
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: var(--slate-100);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s;
+    }
+    .fill-ocean { background: linear-gradient(90deg, var(--ocean-600), var(--ocean-400)); }
+    .fill-emerald { background: linear-gradient(90deg, var(--emerald-600), var(--emerald-500)); }
+    .fill-amber { background: linear-gradient(90deg, var(--amber-600), var(--amber-500)); }
+
+    /* Inputs */
+    .input, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--slate-300);
+      background: var(--slate-50);
+      color: var(--navy-900);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--ocean-500);
+      background: #fff;
+    }
+
+    .label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-600);
+      margin-bottom: 5px;
+    }
+
+    /* 6 Habit Tiles Grid */
+    .habit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .habit-tile {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 138px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .habit-tile.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+    }
+
+    .habit-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .habit-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.25;
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: var(--slate-100);
+      color: var(--slate-400);
+    }
+    .habit-tile.done .check-circle {
+      background: var(--emerald-500);
+      color: #fff;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--navy-800);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip.active {
+      background: var(--ocean-600);
+      border-color: var(--ocean-600);
+      color: #fff;
+    }
+    .chip-dark {
+      background: var(--navy-800);
+      border-color: rgba(255,255,255,0.14);
+      color: var(--slate-200);
+    }
+    .chip-dark.active {
+      background: var(--emerald-500);
+      border-color: var(--emerald-500);
+      color: #fff;
+    }
+
+    /* Toast */
+    .toast-host {
+      position: absolute;
+      top: calc(68px + env(safe-area-inset-top, 0px));
+      left: 14px;
+      right: 14px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      animation: slideDown 0.25s ease forwards;
+    }
+    .toast-emerald { background: var(--emerald-600); }
+    .toast-ocean { background: var(--ocean-600); }
+    .toast-amber { background: var(--amber-600); }
+    .toast-navy { background: var(--navy-900); border: 1px solid rgba(255,255,255,0.14); }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Modal Overlay */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-height: 88%;
+      background: #fff;
+      border-radius: 26px;
+      padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+      animation: sheetUp 0.22s ease;
+    }
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Breathing Circle */
+    .breath-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 12px;
+      background: var(--navy-900);
+      border-radius: 20px;
+      color: #fff;
+    }
+    .breath-orb {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56,189,248,0.45), rgba(16,185,129,0.22));
+      border: 3px solid var(--ocean-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform 3.8s ease-in-out, border-color 0.6s ease;
+      margin: 14px 0;
+    }
+
+    /* Utility Helpers */
+    .row { display: flex; align-items: center; gap: 8px; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 6px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .muted { color: var(--slate-500); font-size: 12px; }
+    .divider { height: 1px; background: var(--slate-200); margin: 10px 0; }
+    .photo-preview {
+      width: 100%;
+      max-height: 190px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--slate-200);
+    }
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    pre.sql-box {
+      background: var(--navy-900);
+      color: #e2e8f0;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      overflow-x: auto;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Toast Notification Host -->
+    <div id="toast-host" class="toast-host"></div>
+
+    <!-- Sticky Top Header -->
+    <header class="app-header">
+      <div class="header-row">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <div style="min-width:0;">
+            <div class="brand-title">Ryan’s Health App</div>
+            <div id="header-date" class="brand-date">Loading...</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="sync-pill" class="sync-pill" onclick="openSettingsModal('sync')" title="Cloud Sync Status">
+            <span class="dot"></span>
+            <span id="sync-pill-text">Local</span>
+          </button>
+          <button class="icon-btn" onclick="openSettingsModal('gemini')" aria-label="Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable View -->
+    <main id="main-view" class="main-scroll"></main>
+
+    <!-- Fixed 4-Tab Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button id="tab-today" class="nav-btn active" onclick="switchTab('today')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>Today</span>
+      </button>
+      <button id="tab-meals" class="nav-btn" onclick="switchTab('meals')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        <span>Meals</span>
+      </button>
+      <button id="tab-progress" class="nav-btn" onclick="switchTab('progress')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+        <span>Progress</span>
+      </button>
+      <button id="tab-guardrail" class="nav-btn" onclick="switchTab('guardrail')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <span>Guardrail</span>
+      </button>
+    </nav>
+
+    <!-- Slide-Up Modal Backdrop -->
+    <div id="modal-backdrop" class="modal-backdrop">
+      <div id="modal-sheet" class="modal-sheet"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STORAGE KEYS & DATE UTILITIES
+    // =========================================================================
+    const DATA_KEY = 'ryans_health_pwa_data_v2';
+    const SECRETS_KEY = 'ryans_health_pwa_secrets_v2'; // Never exported in JSON backups or synced to Supabase
+
+    function getLocalDateKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDays(dateKey, delta) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + delta);
+      return getLocalDateKey(dt);
+    }
+
+    function formatDisplayDate(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function getDayShortName(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()];
+    }
+
+    function formatTimeNow() {
+      return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // DEFAULT STATE & MULTI-DAY DATA MODEL
+    // =========================================================================
+    function createEmptyDay() {
+      return {
+        meals: [],
+        drinks: [],
+        water: 0,
+        standups: 0,
+        movement: { completed: false, type: 'Walk', minutes: 0 },
+        sertraline: { taken: false, time: null, snoozedUntil: null },
+        stress: { completed: false, notes: [] },
+        heartManualOverride: null, // null = auto, true/false = manual toggle
+        alcoholFreeClaimed: false,
+        kitchenClosed: false,
+        resetAdjustment: 0 // gentle calorie adjustment applied from a Next-Meal Reset
+      };
+    }
+
+    function createDefaultData() {
+      return {
+        updatedAt: new Date().toISOString(),
+        targets: {
+          dailyCalories: 1900,
+          satFatLimit: 13,
+          waterGlasses: 10,
+          standupsGoal: 8,
+          goalWeight: 160.0,
+          targetDate: '2027-05-01'
+        },
+        anchors: [
+          'Fitting comfortably back into my favorite old shirts',
+          'Feeling sharp and strong before summer & swimming season',
+          'Enjoying steady daily wins—progress, not perfection'
+        ],
+        alcoholPolicy: {
+          dryDays: ['Mon', 'Tue', 'Wed', 'Thu'],
+          dryStreak: 0
+        },
+        weights: [
+          { date: '2026-12-26', weight: 185.4 }
+        ],
+        shirts: [
+          { id: 'sh1', name: 'Favorite Fitted Polo', checked: false, date: null },
+          { id: 'sh2', name: 'Go-To Button-Down Shirt', checked: false, date: null },
+          { id: 'sh3', name: 'Summer Swim / Lake Tee', checked: false, date: null }
+        ],
+        days: {}
+      };
+    }
+
+    function createDefaultSecrets() {
+      return {
+        geminiApiKey: '',
+        geminiModel: 'gemini-2.5-flash',
+        supabaseUrl: '',
+        supabaseAnonKey: '',
+        syncProfileId: 'ryan-main',
+        autoSync: false,
+        lastSyncedAt: null
+      };
+    }
+
+    let appData = loadData();
+    let secrets = loadSecrets();
+    let activeTab = 'today';
+    let syncStatus = 'local'; // 'local' | 'synced' | 'syncing' | 'error'
+    let syncDebounceTimer = null;
+
+    // Runtime-only interactive state (timers, active photo clarifier)
+    let standupTimer = { running: false, seconds: 3600, interval: null };
+    let moveTimer = { running: false, seconds: 1200, interval: null };
+    let breathTimer = { running: false, seconds: 60, interval: null };
+    let activeClarifier = null; // { photoUrl, name, items, baseCalories, baseSatFat, protein, note, questions }
+    let photoAnalyzing = false;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(DATA_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const def = createDefaultData();
+          return {
+            ...def,
+            ...parsed,
+            targets: { ...def.targets, ...(parsed.targets || {}) },
+            alcoholPolicy: { ...def.alcoholPolicy, ...(parsed.alcoholPolicy || {}) },
+            days: parsed.days || {}
+          };
+        }
+      } catch (e) {
+        console.warn('Failed to parse saved data:', e);
+      }
+      return createDefaultData();
+    }
+
+    function loadSecrets() {
+      try {
+        const raw = localStorage.getItem(SECRETS_KEY);
+        if (raw) return { ...createDefaultSecrets(), ...JSON.parse(raw) };
+      } catch (e) {
+        console.warn('Failed to parse secrets:', e);
+      }
+      return createDefaultSecrets();
+    }
+
+    function getTodayKey() {
+      return getLocalDateKey(new Date());
+    }
+
+    function getDay(dateKey = getTodayKey()) {
+      if (!appData.days[dateKey]) {
+        appData.days[dateKey] = createEmptyDay();
+      }
+      return appData.days[dateKey];
+    }
+
+    function persistData(triggerSync = true) {
+      appData.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(DATA_KEY, JSON.stringify(appData));
+      } catch (e) {
+        showToast('Storage warning: could not save locally.', 'amber');
+      }
+      if (triggerSync && secrets.autoSync && secrets.supabaseUrl && secrets.supabaseAnonKey) {
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = setTimeout(() => pushToSupabase(true), 1400);
+      }
+    }
+
+    function persistSecrets() {
+      try {
+        localStorage.setItem(SECRETS_KEY, JSON.stringify(secrets));
+      } catch (e) {
+        console.warn('Could not save secrets:', e);
+      }
+      updateSyncPill();
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATIONS
+    // =========================================================================
+    function showToast(msg, tone = 'emerald') {
+      const host = document.getElementById('toast-host');
+      const el = document.createElement('div');
+      el.className = `toast toast-${tone}`;
+      el.innerHTML = `<span style="font-size:14px;">${tone === 'amber' ? '✦' : '✓'}</span><span>${escapeHtml(msg)}</span>`;
+      host.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // NUTRITION & HABIT CALCULATIONS
+    // =========================================================================
+    function getDayTotals(dateKey) {
+      const d = appData.days[dateKey];
+      if (!d) return { calories: 0, satFat: 0, mealsCount: 0, drinksCount: 0 };
+      const mealCal = (d.meals || []).reduce((s, m) => s + Number(m.calories || 0), 0);
+      const drinkCal = (d.drinks || []).reduce((s, dr) => s + Number(dr.calories || 0), 0);
+      const satFat = (d.meals || []).reduce((s, m) => s + Number(m.satFat || 0), 0);
+      return {
+        calories: Math.round(mealCal + drinkCal),
+        satFat: Number(satFat.toFixed(1)),
+        mealsCount: (d.meals || []).length,
+        drinksCount: (d.drinks || []).length
+      };
+    }
+
+    function getWeeklyBank(todayKey = getTodayKey()) {
+      const dailyTarget = Number(appData.targets.dailyCalories) || 1900;
+      let totalConsumed = 0;
+      let loggedDays = 0;
+      for (let i = 0; i < 7; i++) {
+        const k = addDays(todayKey, -i);
+        const t = getDayTotals(k);
+        if (t.calories > 0 || i === 0) {
+          totalConsumed += t.calories;
+          loggedDays++;
+        } else {
+          // Unlogged prior days count neutrally at target so the 7-day bank stays realistic
+          totalConsumed += dailyTarget;
+        }
+      }
+      const weeklyBudget = dailyTarget * 7;
+      return {
+        weeklyBudget,
+        totalConsumed,
+        remaining: weeklyBudget - totalConsumed,
+        loggedDays
+      };
+    }
+
+    function isHeartTileDone(day, totals) {
+      if (day.heartManualOverride !== null) return day.heartManualOverride;
+      return totals.mealsCount >= 1 && totals.satFat <= appData.targets.satFatLimit;
+    }
+
+    function getDailyWinsCount(todayKey = getTodayKey()) {
+      const d = getDay(todayKey);
+      const t = getDayTotals(todayKey);
+      let wins = 0;
+      if (isHeartTileDone(d, t)) wins++;
+      if (d.water >= appData.targets.waterGlasses) wins++;
+      if (d.standups >= appData.targets.standupsGoal) wins++;
+      if (d.movement.completed) wins++;
+      if (d.sertraline.taken) wins++;
+      if (d.stress.completed) wins++;
+      return wins;
+    }
+
+    function getLatestWeight() {
+      if (!appData.weights.length) return { date: '2026-12-26', weight: 185.4 };
+      const sorted = [...appData.weights].sort((a, b) => a.date.localeCompare(b.date));
+      return sorted[sorted.length - 1];
+    }
+
+    // =========================================================================
+    // NAVIGATION & MAIN RENDER
+    // =========================================================================
+    function switchTab(tab) {
+      activeTab = tab;
+      ['today', 'meals', 'progress', 'guardrail'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (btn) btn.classList.toggle('active', t === tab);
+      });
+      render();
+      document.getElementById('main-view').scrollTop = 0;
+    }
+
+    function updateSyncPill() {
+      const pill = document.getElementById('sync-pill');
+      const txt = document.getElementById('sync-pill-text');
+      if (!pill || !txt) return;
+      pill.className = 'sync-pill';
+      if (!secrets.supabaseUrl || !secrets.supabaseAnonKey) {
+        txt.textContent = 'Local';
+      } else if (syncStatus === 'syncing') {
+        pill.classList.add('syncing');
+        txt.textContent = 'Syncing';
+      } else if (syncStatus === 'error') {
+        pill.classList.add('error');
+        txt.textContent = 'Sync Err';
+      } else {
+        pill.classList.add('synced');
+        txt.textContent = 'Synced';
+      }
+    }
+
+    function render() {
+      const todayKey = getTodayKey();
+      document.getElementById('header-date').textContent = formatDisplayDate(todayKey);
+      updateSyncPill();
+
+      const view = document.getElementById('main-view');
+      if (activeTab === 'today') view.innerHTML = renderTodayTab(todayKey);
+      else if (activeTab === 'meals') view.innerHTML = renderMealsTab(todayKey);
+      else if (activeTab === 'progress') view.innerHTML = renderProgressTab(todayKey);
+      else if (activeTab === 'guardrail') view.innerHTML = renderGuardrailTab(todayKey);
+    }
+
+    // =========================================================================
+    // TAB 1: TODAY DASHBOARD
+    // =========================================================================
+    function renderTodayTab(todayKey) {
+      const day = getDay(todayKey);
+      const totals = getDayTotals(todayKey);
+      const weekly = getWeeklyBank(todayKey);
+      const latestW = getLatestWeight();
+      const goalW = Number(appData.targets.goalWeight) || 160.0;
+
+      // Dynamic countdown to targetDate (default May 1, 2027)
+      const nowMs = new Date(todayKey + 'T00:00:00').getTime();
+      const targetMs = new Date((appData.targets.targetDate || '2027-05-01') + 'T00:00:00').getTime();
+      const daysLeft = Math.max(0, Math.ceil((targetMs - nowMs) / 86400000));
+      const weeksLeft = Math.max(0.1, daysLeft / 7);
+      const lbsLeft = Math.max(0, latestW.weight - goalW);
+      const pace = (lbsLeft / weeksLeft).toFixed(1);
+
+      const effectiveDailyTarget = Math.max(1400, (Number(appData.targets.dailyCalories) || 1900) - (day.resetAdjustment || 0));
+      const calPct = Math.min(100, Math.round((totals.calories / effectiveDailyTarget) * 100));
+      const isOverCal = totals.calories > effectiveDailyTarget;
+
+      const satLimit = Number(appData.targets.satFatLimit) || 13;
+      const satPct = Math.min(100, Math.round((totals.satFat / satLimit) * 100));
+      const isOverSat = totals.satFat > satLimit;
+
+      const wins = getDailyWinsCount(todayKey);
+      const heartDone = isHeartTileDone(day, totals);
+
+      // Pinned 100 mg Sertraline Card
+      let sertralineBanner = '';
+      if (!day.sertraline.taken) {
+        const snoozeText = day.sertraline.snoozedUntil ? `Snoozed until ${day.sertraline.snoozedUntil}` : 'Daily consistency supports steady mood & stress resilience.';
+        sertralineBanner = `
+          <section class="card card-navy">
+            <div class="between" style="align-items:flex-start;">
+              <div>
+                <span class="badge badge-navy" style="margin-bottom:6px;">Pinned Daily Med</span>
+                <div class="card-title">Take 100 mg Sertraline</div>
+                <div class="card-sub">${escapeHtml(snoozeText)}</div>
+              </div>
+            </div>
+            <div class="row" style="margin-top:12px;">
+              <button class="btn btn-emerald" style="flex:1;" onclick="checkOffSertraline()">Check Off Taken</button>
+              <button class="btn btn-ghost-dark" onclick="snoozeSertraline()">Snooze 1h</button>
+            </div>
+          </section>
+        `;
+      } else {
+        sertralineBanner = `
+          <section class="card" style="padding:11px 14px; background:var(--emerald-50); border-color:rgba(16,185,129,0.35);">
+            <div class="between">
+              <div class="row">
+                <span style="width:22px;height:22px;border-radius:50%;background:var(--emerald-500);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">✓</span>
+                <div>
+                  <div style="font-size:13px;font-weight:800;color:var(--navy-900);">100 mg Sertraline Taken</div>
+                  <div style="font-size:11px;color:var(--emerald-600);font-weight:600;">Completed at ${escapeHtml(day.sertraline.time || '')}</div>
+                </div>
+              </div>
+              <button class="btn btn-sm btn-soft" onclick="undoSertraline()">Undo</button>
+            </div>
+          </section>
+        `;
+      }
+
+      return `
+        <!-- Countdown Banner -->
+        <section class="card card-navy" style="padding:14px 16px;">
+          <div class="between">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--ocean-400);text-transform:uppercase;letter-spacing:0.04em;">
+                Summer & Swim Season Goal · May 1, 2027
+              </div>
+              <div style="font-size:20px;font-weight:800;margin-top:3px;">
+                ${daysLeft} days <span style="font-size:13px;font-weight:600;color:var(--slate-400);">(${weeksLeft.toFixed(1)} wks)</span>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:15px;font-weight:800;color:#fff;">${latestW.weight.toFixed(1)} → ${goalW.toFixed(1)} lbs</div>
+              <div style="font-size:11px;color:var(--emerald-500);font-weight:700;margin-top:2px;">~${pace} lbs/wk pace</div>
+            </div>
+          </div>
+        </section>
+
+        ${sertralineBanner}
+
+        <!-- Heart-Healthy Nutrition Card -->
+        <section class="card stack">
+          <div class="between">
+            <div>
+              <div class="card-title">Heart-Healthy Nutrition</div>
+              <div class="card-sub">Daily target: ${effectiveDailyTarget.toLocaleString()} kcal${day.resetAdjustment ? ` (-${day.resetAdjustment} gentle reset)` : ''}</div>
+            </div>
+            <button class="btn btn-sm btn-soft" onclick="openNextMealResetModal()">Next-Meal Reset</button>
+          </div>
+
+          <!-- Daily Calories -->
+          <div>
+            <div class="between" style="margin-bottom:6px;">
+              <span style="font-size:12.5px;font-weight:700;">Daily Calories</span>
+              <span style="font-size:13px;font-weight:800;color:${isOverCal ? 'var(--amber-600)' : 'var(--navy-900)'};">
+                ${totals.calories.toLocaleString()} <span style="color:var(--slate-400);font-weight:600;">/ ${effectiveDailyTarget.toLocaleString()}</span>
+              </span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${isOverCal ? 'fill-amber' : 'fill-ocean'}" style="width:${calPct}%;"></div>
+            </div>
+            ${isOverCal ? `
+              <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--amber-50);border:1px solid rgba(245,158,11,0.35);" class="between">
+                <div>
+                  <div style="font-size:12.5px;font-weight:800;color:var(--amber-600);">Over today, steady this week</div>
+                  <div style="font-size:11.5px;color:#92400e;">Zero-cliff rule: one meal never ruins your week.</div>
+                </div>
+                <button class="btn btn-sm btn-amber" onclick="openNextMealResetModal()">Reset</button>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- 7-Day Rolling Weekly Calorie Bank -->
+          <div style="padding:11px 12px;border-radius:14px;background:var(--slate-50);border:1px solid var(--slate-200);" class="between">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--slate-500);text-transform:uppercase;letter-spacing:0.03em;">7-Day Weekly Calorie Bank</div>
+              <div style="font-size:11.5px;color:var(--slate-500);margin-top:2px;">Zooms out so one slip stays small</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:15px;font-weight:800;color:${weekly.remaining >= 0 ? 'var(--emerald-600)' : 'var(--amber-600)'};">
+                ${weekly.remaining >= 0 ? '+' : ''}${weekly.remaining.toLocaleString()} kcal
+              </div>
+              <div style="font-size:10.5px;font-weight:700;color:var(--slate-400);">${weekly.remaining >= 0 ? 'buffer remaining' : 'weekly overage'}</div>
+            </div>
+          </div>
+
+          <!-- AHA Saturated Fat Gauge -->
+          <div>
+            <div class="between" style="margin-bottom:6px;">
+              <span style="font-size:12.5px;font-weight:700;">Saturated Fat (AHA ≤ ${satLimit}g)</span>
+              <span class="badge ${isOverSat ? 'badge-amber' : 'badge-emerald'}">
+                ${totals.satFat}g / ${satLimit}g · ${isOverSat ? 'Keep Next Meal Lean' : 'Heart-Healthy'}
+              </span>
+            </div>
+            <div class="progress-track" style="height:9px;">
+              <div class="progress-fill ${isOverSat ? 'fill-amber' : 'fill-emerald'}" style="width:${satPct}%;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6 Independent Daily Habit Win Tiles -->
+        <section>
+          <div class="section-head" style="padding:0 2px;">
+            <div class="card-title">6 Independent Daily Wins</div>
+            <span class="badge ${wins === 6 ? 'badge-emerald' : 'badge-ocean'}">${wins} / 6 Daily Wins</span>
+          </div>
+
+          <div class="habit-grid">
+            <!-- 1. Heart-Healthy Logging -->
+            <div class="habit-tile ${heartDone ? 'done' : ''}">
+              <div class="habit-top">
+                <div class="habit-name">Heart-Healthy Logging</div>
+                <span class="check-circle">${heartDone ? '✓' : '1'}</span>
+              </div>
+              <div style="margin:8px 0;">
+                <div style="font-size:12px;font-weight:700;color:${heartDone ? 'var(--emerald-600)' : 'var(--slate-600)'};">
+                  ${totals.mealsCount} meal${totals.mealsCount === 1 ? '' : 's'} · ${totals.satFat}g sat fat
+                </div>
+                <div style="font-size:11px;color:var(--slate-400);margin-top:2px;">Auto-checks ≤ ${satLimit}g sat fat</div>
+              </div>
+              <button class="btn btn-sm btn-soft btn-full" onclick="toggleHeartTile()">
+                ${heartDone ? 'Logged ✓' : 'Mark Win'}
+              </button>
+            </div>
+
+            <!-- 2. Water Intake -->
+            <div class="habit-tile ${day.water >= appData.targets.waterGlasses ? 'done' : ''}">
+              <div class="habit-top">
+                <div class="habit-name">Water Intake</div>
+                <span style="font-size:12px;font-weight:800;color:var(--ocean-600);">${day.water}/${appData.targets.waterGlasses}</span>
+              </div>
+              <div style="margin:8px 0;">
+                <div class="progress-track" style="height:8px;margin-bottom:5px;">
+                  <div class="progress-fill fill-ocean" style="width:${Math.min(100, Math.round((day.water / appData.targets.waterGlasses) * 100))}%;"></div>
+                </div>
+                <div style="font-size:11px;color:var(--slate-500);">${day.water * 8} / ${appData.targets.waterGlasses * 8} oz</div>
+              </div>
+              <div class="row">
+                <button class="btn btn-sm btn-primary" style="flex:1;" onclick="addWater(1)">+1 Glass</button>
+                ${day.water > 0 ? `<button class="btn btn-sm btn-soft" onclick="addWater(-1)">-</button>` : ''}
+              </div>
+            </div>
+
+            <!-- 3. Desk Stand-Ups -->
+            <div class="habit-tile ${day.standups >= appData.targets.standupsGoal ? 'done' : ''}">
+              <div class="habit-top">
+                <div class="habit-name">Desk Stand-Ups</div>
+                <span style="font-size:12px;font-weight:800;color:var(--navy-900);">${day.standups}/${appData.targets.standupsGoal}</span>
+              </div>
+              <div style="margin:6px 0;">
+                <div style="font-size:12px;font-weight:700;color:${standupTimer.running ? 'var(--ocean-600)' : 'var(--slate-500)'};" id="standup-clock">
+                  ⏱ ${formatMMSS(standupTimer.seconds)}
+                </div>
+                <div class="row" style="margin-top:4px;">
+                  <button class="chip ${standupTimer.running ? 'active' : ''}" style="padding:3px 7px;font-size:10.5px;" onclick="toggleStandupTimer()">${standupTimer.running ? 'Pause' : 'Start 60m'}</button>
+                  <button class="chip" style="padding:3px 7px;font-size:10.5px;" onclick="resetStandupTimer()">Reset</button>
+                </div>
+              </div>
+              <button class="btn btn-sm btn-navy btn-full" onclick="addStandup()">+1 Stand-Up</button>
+            </div>
+
+            <!-- 4. 20-Min Daily Movement -->
+            <div class="habit-tile ${day.movement.completed ? 'done' : ''}">
+              <div class="habit-top">
+                <div class="habit-name">20-Min Movement</div>
+                <span class="check-circle">${day.movement.completed ? '✓' : '▶'}</span>
+              </div>
+              <div style="margin:6px 0;">
+                <div class="pill-row" style="gap:4px;">
+                  ${['Walk', 'Elliptical', 'Weights'].map(m => `
+                    <button class="chip ${day.movement.type === m ? 'active' : ''}" style="padding:3px 6px;font-size:10px;" onclick="setMovementType('${m}')">${m}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <button class="btn btn-sm ${day.movement.completed ? 'btn-emerald' : 'btn-primary'} btn-full" onclick="openMovementModal()">
+                ${day.movement.completed ? `${day.movement.type} Done ✓` : 'Timer / Complete'}
+              </button>
+            </div>
+
+            <!-- 5. 100 mg Sertraline -->
+            <div class="habit-tile ${day.sertraline.taken ? 'done' : ''}">
+              <div class="habit-top">
+                <div class="habit-name">100 mg Sertraline</div>
+                <span class="check-circle">${day.sertraline.taken ? '✓' : '•'}</span>
+              </div>
+              <div style="margin:8px 0;">
+                <div style="font-size:12px;font-weight:700;color:${day.sertraline.taken ? 'var(--emerald-600)' : 'var(--slate-500)'};">
+                  ${day.sertraline.taken ? 'Taken' : 'Not taken yet'}
+                </div>
+                <div style="font-size:11px;color:var(--slate-400);margin-top:2px;">
+                  ${day.sertraline.taken ? `At ${escapeHtml(day.sertraline.time)}` : 'Synced w/ top card'}
+                </div>
+              </div>
+              <button class="btn btn-sm ${day.sertraline.taken ? 'btn-soft' : 'btn-emerald'} btn-full" onclick="${day.sertraline.taken ? 'undoSertraline()' : 'checkOffSertraline()'}">
+                ${day.sertraline.taken ? 'Undo' : 'Check Off'}
+              </button>
+            </div>
+
+            <!-- 6. Stress Reset -->
+            <div class="habit-tile ${day.stress.completed ? 'done' : ''}">
+              <div class="habit-top">
+                <div class="habit-name">Stress Reset</div>
+                <span class="check-circle">${day.stress.completed ? '✓' : '◎'}</span>
+              </div>
+              <div style="margin:8px 0;">
+                <div style="font-size:12px;font-weight:700;color:${day.stress.completed ? 'var(--emerald-600)' : 'var(--slate-600)'};">
+                  ${day.stress.completed ? 'Completed' : '60s Box Breathing'}
+                </div>
+                <div style="font-size:11px;color:var(--slate-400);margin-top:2px;">
+                  ${day.stress.notes.length ? `${day.stress.notes.length} note(s) logged` : '+ 1-line stress dump'}
+                </div>
+              </div>
+              <button class="btn btn-sm btn-soft btn-full" onclick="openStressModal()">Open Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Why I'm Doing This Anchor Card -->
+        <section class="card card-navy">
+          <div class="between" style="margin-bottom:8px;">
+            <span style="font-size:11px;font-weight:800;color:var(--emerald-500);text-transform:uppercase;letter-spacing:0.05em;">Why I’m Doing This</span>
+            <button class="btn btn-sm btn-ghost-dark" style="padding:4px 9px;font-size:11px;" onclick="openEditAnchorsModal()">Edit</button>
+          </div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+            ${appData.anchors.map(a => `
+              <li style="font-size:12.5px;color:#e2e8f0;display:flex;align-items:flex-start;gap:8px;line-height:1.4;">
+                <span style="color:var(--ocean-400);font-weight:800;">•</span>
+                <span>${escapeHtml(a)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 2: MEALS & LIVE GEMINI AI PHOTO + PLATE CLARIFIER
+    // =========================================================================
+    function renderMealsTab(todayKey) {
+      const day = getDay(todayKey);
+      const totals = getDayTotals(todayKey);
+      const hasApiKey = Boolean(secrets.geminiApiKey && secrets.geminiApiKey.trim().length > 10);
+
+      return `
+        <!-- Capture Section -->
+        <section class="card stack">
+          <div>
+            <div class="card-title">Snap Meal or Nutrition Label</div>
+            <div class="card-sub">Take a photo of food packaging or a plated meal. Gemini Vision estimates calories & saturated fat and asks quick plate-clarification questions.</div>
+          </div>
+
+          <div class="grid-2">
+            <label class="btn btn-primary" style="cursor:pointer;text-align:center;">
+              📷 Snap / Upload
+              <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleMealPhotoSelect(event)" />
+            </label>
+            <button class="btn btn-soft" onclick="openManualMealModal()">＋ Quick Manual Add</button>
+          </div>
+
+          ${photoAnalyzing ? `
+            <div style="padding:12px;border-radius:12px;background:var(--navy-900);color:#fff;font-size:12.5px;font-weight:700;" class="row">
+              <span class="spinner"></span>
+              <span>Compressing & analyzing with ${escapeHtml(secrets.geminiModel)}...</span>
+            </div>
+          ` : ''}
+
+          ${!hasApiKey ? `
+            <div style="padding:11px 12px;border-radius:12px;background:var(--ocean-50);border:1px solid rgba(2,132,199,0.22);font-size:12px;color:var(--navy-800);line-height:1.45;">
+              <strong>Live AI Ready:</strong> Add your free Gemini API key in <button style="border:none;background:none;color:var(--ocean-600);font-weight:800;cursor:pointer;text-decoration:underline;padding:0;" onclick="openSettingsModal('gemini')">Settings</button> to scan real photos—or test the 3 interactive demos below right now.
+            </div>
+          ` : ''}
+
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--slate-400);text-transform:uppercase;margin-bottom:6px;">Interactive Plate Clarifier Demos</div>
+            <div class="grid-3">
+              <button class="chip" style="text-align:center;" onclick="loadDemoClarifier('label')">🏷️ Label & Bagel</button>
+              <button class="chip" style="text-align:center;" onclick="loadDemoClarifier('chicken')">🍗 Chicken & Rice</button>
+              <button class="chip" style="text-align:center;" onclick="loadDemoClarifier('buffalo')">🥗 Buffalo Salad</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Active Plate Clarification Loop -->
+        ${activeClarifier ? renderClarifierCard() : ''}
+
+        <!-- Today's Logged Meals -->
+        <section class="card">
+          <div class="between" style="margin-bottom:10px;">
+            <div class="card-title">Today’s Logged Meals</div>
+            <span class="badge badge-slate">${totals.calories} kcal · ${totals.satFat}g sat fat</span>
+          </div>
+
+          ${day.meals.length === 0 ? `
+            <div style="text-align:center;padding:22px 10px;color:var(--slate-400);font-size:13px;">
+              No meals logged yet today. Snap a photo or use Quick Manual Add above.
+            </div>
+          ` : `
+            <div class="stack-sm">
+              ${day.meals.map(m => `
+                <div style="padding:10px 0;border-bottom:1px solid var(--slate-100);" class="between">
+                  <div style="min-width:0;">
+                    <div style="font-size:13.5px;font-weight:700;color:var(--navy-900);">${escapeHtml(m.name)}</div>
+                    <div style="font-size:11.5px;color:var(--slate-500);margin-top:2px;">
+                      ${escapeHtml(m.time || '')} ·
+                      <span style="font-weight:700;color:${m.satFat > 5 ? 'var(--amber-600)' : 'var(--emerald-600)'};">${m.satFat}g sat fat</span>
+                      ${m.protein ? ` · ${m.protein}g protein` : ''}
+                    </div>
+                  </div>
+                  <div class="row" style="flex-shrink:0;">
+                    <span style="font-size:13.5px;font-weight:800;">${m.calories} kcal</span>
+                    <button class="btn btn-sm btn-soft" style="padding:5px 8px;" onclick="openManualMealModal('${m.id}')" title="Edit">✎</button>
+                    <button class="btn btn-sm btn-soft" style="padding:5px 8px;color:var(--amber-600);" onclick="deleteMeal('${m.id}')" title="Delete">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function computeClarifiedNumbers(c) {
+      let cal = Number(c.baseCalories || 0);
+      let sat = Number(c.baseSatFat || 0);
+      (c.questions || []).forEach(q => {
+        const opt = q.options[q.selectedIndex || 0];
+        if (opt) {
+          cal += Number(opt.calDelta || 0);
+          sat += Number(opt.satFatDelta || 0);
+        }
+      });
+      return {
+        calories: Math.max(0, Math.round(cal)),
+        satFat: Math.max(0, Number(sat.toFixed(1)))
+      };
+    }
+
+    function renderClarifierCard() {
+      const c = activeClarifier;
+      const live = computeClarifiedNumbers(c);
+      return `
+        <section class="card card-navy stack">
+          <div class="between" style="align-items:flex-start;">
+            <div>
+              <span class="badge badge-navy" style="margin-bottom:5px;">Plate Clarification Loop</span>
+              <div class="card-title">${escapeHtml(c.name)}</div>
+              ${c.note ? `<div class="card-sub">${escapeHtml(c.note)}</div>` : ''}
+            </div>
+            <button class="btn btn-sm btn-ghost-dark" onclick="cancelClarifier()">✕</button>
+          </div>
+
+          ${c.photoUrl ? `<img src="${c.photoUrl}" alt="Meal preview" class="photo-preview" />` : ''}
+
+          <div class="grid-2" style="background:rgba(255,255,255,0.06);padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,0.08);">
+            <div>
+              <div style="font-size:10.5px;color:var(--slate-400);font-weight:700;text-transform:uppercase;">Live Calories</div>
+              <div style="font-size:22px;font-weight:800;">${live.calories} <span style="font-size:12px;color:var(--slate-400);">kcal</span></div>
+            </div>
+            <div>
+              <div style="font-size:10.5px;color:var(--slate-400);font-weight:700;text-transform:uppercase;">Saturated Fat</div>
+              <div style="font-size:22px;font-weight:800;color:${live.satFat > 5 ? 'var(--amber-500)' : 'var(--emerald-500)'};">${live.satFat}g</div>
+            </div>
+          </div>
+
+          <div class="stack">
+            ${(c.questions || []).map((q, qi) => `
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:#e2e8f0;margin-bottom:6px;">${escapeHtml(q.prompt)}</div>
+                <div class="pill-row">
+                  ${(q.options || []).map((opt, oi) => `
+                    <button class="chip chip-dark ${q.selectedIndex === oi ? 'active' : ''}" onclick="selectClarifierAnswer(${qi}, ${oi})">
+                      ${escapeHtml(opt.label)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <button class="btn btn-emerald btn-full" onclick="saveClarifiedMeal()">
+            Save Meal to Today (${live.calories} kcal · ${live.satFat}g sat fat)
+          </button>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 3: PROGRESS & "SHIRT FIT" TRACKER
+    // =========================================================================
+    function renderProgressTab(todayKey) {
+      const sorted = [...appData.weights].sort((a, b) => a.date.localeCompare(b.date));
+      const startW = sorted[0] ? sorted[0].weight : 185.4;
+      const latestW = sorted[sorted.length - 1] ? sorted[sorted.length - 1].weight : 185.4;
+      const goalW = Number(appData.targets.goalWeight) || 160.0;
+      const lost = Number((startW - latestW).toFixed(1));
+      const toGo = Math.max(0, Number((latestW - goalW).toFixed(1)));
+      const milestones = [180, 175, 170, 165, 160];
+
+      return `
+        <!-- Weight Summary -->
+        <section class="card card-navy">
+          <div class="between">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--ocean-400);text-transform:uppercase;">Weight Goal · ${escapeHtml(appData.targets.targetDate)}</div>
+              <div style="font-size:26px;font-weight:800;margin-top:3px;">${latestW.toFixed(1)} <span style="font-size:13px;color:var(--slate-400);">lbs</span></div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:14px;font-weight:800;color:var(--emerald-500);">${lost >= 0 ? `-${lost} lbs lost` : `+${Math.abs(lost)} lbs`}</div>
+              <div style="font-size:12px;color:var(--slate-300);margin-top:2px;">${toGo.toFixed(1)} lbs to ${goalW.toFixed(1)}</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 18-Week Weight Trend Chart (SVG) -->
+        <section class="card">
+          <div class="between" style="margin-bottom:8px;">
+            <div class="card-title">18-Week Glide Path & Trend</div>
+            <div class="row" style="font-size:10.5px;font-weight:700;color:var(--slate-500);">
+              <span style="color:var(--slate-400);">--- Glide</span>
+              <span style="color:var(--emerald-600);">— 7d Trend</span>
+            </div>
+          </div>
+          ${buildWeightSVG(sorted, goalW)}
+        </section>
+
+        <!-- Log New Weigh-In -->
+        <section class="card stack-sm">
+          <div class="card-title">Log Weigh-In</div>
+          <div class="row">
+            <input id="w-date" type="date" class="input" style="flex:1.2;" value="${todayKey}" />
+            <input id="w-val" type="number" step="0.1" placeholder="184.6" class="input" style="flex:1;" />
+            <button class="btn btn-primary" onclick="addWeighIn()">Save</button>
+          </div>
+          ${sorted.length > 0 ? `
+            <div style="margin-top:6px;max-height:130px;overflow-y:auto;">
+              ${[...sorted].reverse().slice(0, 6).map(w => `
+                <div class="between" style="padding:6px 0;border-bottom:1px solid var(--slate-100);font-size:12.5px;">
+                  <span style="color:var(--slate-600);font-weight:600;">${escapeHtml(w.date)}</span>
+                  <div class="row">
+                    <strong>${w.weight.toFixed(1)} lbs</strong>
+                    <button class="btn btn-sm btn-soft" style="padding:3px 7px;color:var(--amber-600);" onclick="deleteWeighIn('${w.date}')">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </section>
+
+        <!-- 5-lb Milestone Badges Shelf -->
+        <section class="card">
+          <div class="card-title" style="margin-bottom:10px;">5-lb Milestone Shelf</div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">
+            ${milestones.map(m => {
+              const hit = latestW <= m;
+              return `
+                <div style="padding:10px 4px;border-radius:12px;text-align:center;border:1px solid ${hit ? 'var(--emerald-500)' : 'var(--slate-200)'};background:${hit ? 'var(--emerald-50)' : 'var(--slate-50)'};">
+                  <div style="font-size:13px;font-weight:800;color:${hit ? 'var(--emerald-600)' : 'var(--slate-400)'};">${m}</div>
+                  <div style="font-size:9.5px;font-weight:700;color:${hit ? 'var(--emerald-600)' : 'var(--slate-400)'};margin-top:2px;">
+                    ${m === 160 ? 'Summer!' : (hit ? 'Unlocked ✓' : 'lbs')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Favorite Shirts & Summer Fit Checklist -->
+        <section class="card stack">
+          <div>
+            <div class="card-title">Favorite Shirts & Summer Fit</div>
+            <div class="card-sub">Track the classic shirts you're excited to wear comfortably again.</div>
+          </div>
+          <div class="stack-sm">
+            ${appData.shirts.map(s => `
+              <div onclick="toggleShirt('${s.id}')" style="padding:10px 12px;border-radius:12px;border:1px solid ${s.checked ? 'rgba(16,185,129,0.4)' : 'var(--slate-200)'};background:${s.checked ? 'var(--emerald-50)' : 'var(--slate-50)'};cursor:pointer;" class="between">
+                <div class="row">
+                  <span style="width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:${s.checked ? 'var(--emerald-500)' : '#fff'};color:${s.checked ? '#fff' : 'transparent'};border:1px solid ${s.checked ? 'var(--emerald-500)' : 'var(--slate-300)'};">✓</span>
+                  <div>
+                    <div style="font-size:13px;font-weight:700;color:${s.checked ? 'var(--emerald-600)' : 'var(--navy-900)'};text-decoration:${s.checked ? 'line-through' : 'none'};">${escapeHtml(s.name)}</div>
+                    ${s.checked && s.date ? `<div style="font-size:10.5px;color:var(--emerald-600);">Fits great! (${escapeHtml(s.date)})</div>` : ''}
+                  </div>
+                </div>
+                <button class="btn btn-sm btn-soft" style="padding:3px 7px;" onclick="event.stopPropagation();deleteShirt('${s.id}')">✕</button>
+              </div>
+            `).join('')}
+          </div>
+          <div class="row">
+            <input id="new-shirt-input" type="text" class="input" placeholder="Add a shirt or clothing goal..." />
+            <button class="btn btn-navy" onclick="addShirt()">Add</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildWeightSVG(sorted, goalW) {
+      const startStr = '2026-12-26';
+      const endStr = appData.targets.targetDate || '2027-05-01';
+      const startMs = new Date(startStr + 'T00:00:00').getTime();
+      const endMs = Math.max(startMs + 86400000 * 7, new Date(endStr + 'T00:00:00').getTime());
+
+      const allW = sorted.map(s => s.weight).concat([185.4, goalW]);
+      const maxW = Math.ceil(Math.max(...allW) + 2);
+      const minW = Math.floor(Math.min(...allW) - 2);
+
+      const W = 340, H = 150, pL = 34, pR = 12, pT = 12, pB = 22;
+      const xOf = (dStr) => {
+        const ms = Math.max(startMs, Math.min(endMs, new Date(dStr + 'T00:00:00').getTime()));
+        return pL + ((ms - startMs) / (endMs - startMs)) * (W - pL - pR);
+      };
+      const yOf = (w) => pT + ((maxW - w) / Math.max(1, maxW - minW)) * (H - pT - pB);
+
+      // 7-day rolling average line
+      const trendPts = sorted.map((pt, i) => {
+        const ptMs = new Date(pt.date + 'T00:00:00').getTime();
+        const win = sorted.filter(o => {
+          const om = new Date(o.date + 'T00:00:00').getTime();
+          return om <= ptMs && om >= ptMs - 6 * 86400000;
+        });
+        const avg = win.reduce((s, o) => s + o.weight, 0) / win.length;
+        return `${xOf(pt.date).toFixed(1)},${yOf(avg).toFixed(1)}`;
+      }).join(' ');
+
+      const ticks = [maxW - 2, Math.round((maxW + minW) / 2), Math.round(goalW)];
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+          ${ticks.map(t => `
+            <line x1="${pL}" y1="${yOf(t)}" x2="${W - pR}" y2="${yOf(t)}" stroke="#e2e8f0" stroke-width="1" />
+            <text x="${pL - 6}" y="${yOf(t) + 3}" text-anchor="end" font-size="9.5" fill="#94a3b8" font-weight="700">${t}</text>
+          `).join('')}
+
+          <!-- Ideal Glide Path -->
+          <line x1="${xOf(startStr)}" y1="${yOf(185.4)}" x2="${xOf(endStr)}" y2="${yOf(goalW)}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" />
+
+          <!-- 7-Day Rolling Trend -->
+          ${sorted.length > 1 ? `<polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${trendPts}" />` : ''}
+
+          <!-- Individual Weigh-in Dots -->
+          ${sorted.map(pt => `
+            <circle cx="${xOf(pt.date).toFixed(1)}" cy="${yOf(pt.weight).toFixed(1)}" r="3.8" fill="#0f172a" stroke="#fff" stroke-width="1.5" />
+          `).join('')}
+
+          <text x="${pL}" y="${H - 4}" font-size="9.5" fill="#64748b" font-weight="700">Dec 26</text>
+          <text x="${(pL + W - pR) / 2}" y="${H - 4}" text-anchor="middle" font-size="9.5" fill="#64748b" font-weight="700">Mar 1</text>
+          <text x="${W - pR}" y="${H - 4}" text-anchor="end" font-size="9.5" fill="#0284c7" font-weight="800">May 1</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 4: ALCOHOL & LATE-NIGHT SNACK GUARDRAIL
+    // =========================================================================
+    function renderGuardrailTab(todayKey) {
+      const day = getDay(todayKey);
+      const todayName = getDayShortName(todayKey);
+      const isLockedToday = appData.alcoholPolicy.dryDays.includes(todayName);
+      const allDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+      const lightDrinks = [
+        { name: 'Light Beer', cals: 90 },
+        { name: 'Vodka / Tequila Soda + Lime', cals: 70 },
+        { name: 'Hard Seltzer', cals: 90 },
+        { name: 'Light Wine Spritzer', cals: 85 }
+      ];
+
+      return `
+        <!-- Dynamic Status Banner -->
+        <section class="card card-navy stack">
+          <div class="between" style="align-items:flex-start;">
+            <div>
+              <span class="badge ${isLockedToday ? 'badge-emerald' : 'badge-navy'}" style="margin-bottom:6px;">
+                ${isLockedToday ? 'Alcohol-Free Weekday Active' : 'Light Drink Window Open (≤95 kcal)'}
+              </span>
+              <div class="card-title">${todayName}: ${isLockedToday ? 'Zero Alcohol Policy Day' : 'Light Drinks Allowed'}</div>
+              <div class="card-sub">
+                ${isLockedToday
+                  ? 'Protecting your sleep, heart health, and late-night snack control.'
+                  : 'Stick to ≤95 kcal per drink and use the Post-Drink Snack Shield.'}
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-size:20px;font-weight:800;color:var(--emerald-500);">${appData.alcoholPolicy.dryStreak}</div>
+              <div style="font-size:10px;color:var(--slate-400);font-weight:700;">Dry Streak</div>
+            </div>
+          </div>
+
+          ${isLockedToday ? `
+            <button class="btn ${day.alcoholFreeClaimed ? 'btn-ghost-dark' : 'btn-emerald'} btn-full" onclick="claimAlcoholFreeWin()" ${day.alcoholFreeClaimed ? 'disabled' : ''}>
+              ${day.alcoholFreeClaimed ? '✓ Alcohol-Free Night Win Claimed!' : 'Claim Alcohol-Free Night Win'}
+            </button>
+          ` : ''}
+        </section>
+
+        <!-- Customizable Weekday Lock -->
+        <section class="card stack-sm">
+          <div class="card-title">Alcohol-Free Weekday Lock</div>
+          <div class="card-sub">Tap any day to toggle Alcohol-Free vs. Light Drink Window.</div>
+          <div class="grid-7" style="margin-top:6px;">
+            ${allDays.map(d => {
+              const dry = appData.alcoholPolicy.dryDays.includes(d);
+              return `
+                <button onclick="toggleDryDay('${d}')" style="padding:8px 2px;border-radius:10px;border:1px solid ${dry ? 'var(--navy-900)' : 'var(--slate-200)'};background:${dry ? 'var(--navy-900)' : 'var(--slate-50)'};color:${dry ? '#fff' : 'var(--slate-600)'};cursor:pointer;font-family:inherit;">
+                  <div style="font-size:11px;font-weight:800;">${d}</div>
+                  <div style="font-size:9px;font-weight:700;color:${dry ? 'var(--emerald-500)' : 'var(--slate-400)'};margin-top:2px;">${dry ? 'Dry' : '≤95'}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Quick-Log <= 95 kcal Light Drinks -->
+        <section class="card stack">
+          <div>
+            <div class="card-title">Quick-Log Light Drinks (≤95 kcal)</div>
+            <div class="card-sub">Logging any drink automatically launches the 3-step Post-Drink Snack Shield.</div>
+          </div>
+          <div class="grid-2">
+            ${lightDrinks.map(dr => `
+              <button class="chip" style="padding:10px;text-align:left;" onclick="attemptLogDrink('${dr.name}', ${dr.cals})">
+                <div style="font-size:12.5px;font-weight:800;color:var(--navy-900);">${dr.name}</div>
+                <div style="font-size:11px;color:var(--emerald-600);margin-top:2px;">${dr.cals} kcal · Compliant</div>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="divider"></div>
+          <div style="font-size:12px;font-weight:700;color:var(--slate-600);">Custom Drink</div>
+          <div class="row">
+            <input id="custom-dr-name" type="text" class="input" placeholder="Drink name" style="flex:1.5;" />
+            <input id="custom-dr-cal" type="number" class="input" placeholder="kcal" style="flex:0.8;" />
+            <button class="btn btn-navy" onclick="logCustomDrink()">Log</button>
+          </div>
+
+          ${day.drinks.length > 0 ? `
+            <div class="stack-sm" style="margin-top:4px;">
+              <div style="font-size:11.5px;font-weight:800;color:var(--slate-500);">Logged Today (${day.drinks.length})</div>
+              ${day.drinks.map(dr => `
+                <div class="between" style="padding:7px 10px;border-radius:10px;background:var(--slate-50);font-size:12.5px;">
+                  <span><strong>${escapeHtml(dr.name)}</strong> <span class="muted">(${dr.time})</span></span>
+                  <div class="row">
+                    <span style="font-weight:800;color:${dr.calories > 95 ? 'var(--amber-600)' : 'var(--navy-900)'};">${dr.calories} kcal</span>
+                    <button class="btn btn-sm btn-soft" style="padding:2px 6px;" onclick="deleteDrink('${dr.id}')">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </section>
+
+        <!-- Post-Drink Snack Shield Card -->
+        <section class="card" style="background:${day.kitchenClosed ? 'var(--emerald-50)' : '#fff'};border-color:${day.kitchenClosed ? 'rgba(16,185,129,0.4)' : 'var(--slate-200)'};">
+          <div class="between">
+            <div>
+              <div class="card-title">${day.kitchenClosed ? 'Kitchen Closed for the Night ✓' : 'Post-Drink Snack Shield'}</div>
+              <div class="card-sub">${day.kitchenClosed ? 'Great discipline tonight. You’ll wake up feeling sharp.' : 'Break the alcohol → late-night snack loop in 3 quick steps.'}</div>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="openSnackShieldModal()">Open Shield</button>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // MODAL CONTROLLER
+    // =========================================================================
+    function openModal(html) {
+      document.getElementById('modal-sheet').innerHTML = html;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+      clearInterval(moveTimer.interval);
+      moveTimer.running = false;
+      clearInterval(breathTimer.interval);
+      breathTimer.running = false;
+    }
+
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    // =========================================================================
+    // HABIT & DASHBOARD ACTIONS
+    // =========================================================================
+    function checkOffSertraline() {
+      const d = getDay();
+      d.sertraline = { taken: true, time: formatTimeNow(), snoozedUntil: null };
+      persistData();
+      render();
+      showToast('100 mg Sertraline checked off. Steady baseline locked in.');
+    }
+
+    function undoSertraline() {
+      const d = getDay();
+      d.sertraline = { taken: false, time: null, snoozedUntil: null };
+      persistData();
+      render();
+    }
+
+    function snoozeSertraline() {
+      const d = getDay();
+      const dt = new Date(Date.now() + 3600000);
+      d.sertraline.snoozedUntil = dt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      persistData();
+      render();
+      showToast(`Sertraline reminder snoozed until ${d.sertraline.snoozedUntil}.`, 'navy');
+    }
+
+    function toggleHeartTile() {
+      const d = getDay();
+      const t = getDayTotals(getTodayKey());
+      const current = isHeartTileDone(d, t);
+      d.heartManualOverride = !current;
+      persistData();
+      render();
+      if (d.heartManualOverride) showToast('Heart-healthy logging win checked off!');
+    }
+
+    function addWater(delta) {
+      const d = getDay();
+      d.water = Math.max(0, d.water + delta);
+      persistData();
+      render();
+      if (delta > 0 && d.water === appData.targets.waterGlasses) {
+        showToast(`Hydration goal hit! ${d.water} glasses (${d.water * 8} oz) complete.`);
+      }
+    }
+
+    function addStandup() {
+      const d = getDay();
+      d.standups += 1;
+      persistData();
+      render();
+      if (d.standups === appData.targets.standupsGoal) {
+        showToast('8 desk stand-ups hit! Great for circulation and energy.');
+      } else {
+        showToast(`Stand-up #${d.standups} logged.`, 'ocean');
+      }
+    }
+
+    function toggleStandupTimer() {
+      if (standupTimer.running) {
+        clearInterval(standupTimer.interval);
+        standupTimer.running = false;
+      } else {
+        standupTimer.running = true;
+        standupTimer.interval = setInterval(() => {
+          standupTimer.seconds--;
+          if (standupTimer.seconds <= 0) {
+            standupTimer.seconds = 3600;
+            showToast('60 minutes up! Stand up and stretch for 2 minutes.', 'ocean');
+          }
+          const el = document.getElementById('standup-clock');
+          if (el) el.textContent = `⏱ ${formatMMSS(standupTimer.seconds)}`;
+        }, 1000);
+      }
+      render();
+    }
+
+    function resetStandupTimer() {
+      clearInterval(standupTimer.interval);
+      standupTimer.running = false;
+      standupTimer.seconds = 3600;
+      render();
+    }
+
+    function setMovementType(type) {
+      const d = getDay();
+      d.movement.type = type;
+      persistData();
+      render();
+    }
+
+    function openMovementModal() {
+      const d = getDay();
+      moveTimer.seconds = 1200;
+      moveTimer.running = false;
+      openModal(`
+        <div class="stack">
+          <div class="between">
+            <div class="card-title">20-Min Daily Movement (${escapeHtml(d.movement.type)})</div>
+            <button class="btn btn-sm btn-soft" onclick="closeModal()">✕</button>
+          </div>
+          <div class="card card-navy" style="text-align:center;padding:22px;">
+            <div style="font-size:11px;color:var(--slate-400);text-transform:uppercase;font-weight:700;">Countdown Timer</div>
+            <div id="move-clock" style="font-size:40px;font-weight:800;margin:8px 0;">20:00</div>
+            <button id="move-start-btn" class="btn btn-primary" onclick="toggleMoveTimer()">Start 20:00 Timer</button>
+          </div>
+          <div class="pill-row">
+            ${['Walk', 'Elliptical', 'Weights'].map(m => `
+              <button class="chip ${d.movement.type === m ? 'active' : ''}" style="flex:1;text-align:center;" onclick="setMovementType('${m}');openMovementModal();">${m}</button>
+            `).join('')}
+          </div>
+          <button class="btn btn-emerald btn-full" onclick="completeMovement()">Mark 20-Min ${escapeHtml(d.movement.type)} Complete</button>
+        </div>
+      `);
+    }
+
+    function toggleMoveTimer() {
+      const btn = document.getElementById('move-start-btn');
+      if (moveTimer.running) {
+        clearInterval(moveTimer.interval);
+        moveTimer.running = false;
+        if (btn) btn.textContent = 'Resume Timer';
+      } else {
+        moveTimer.running = true;
+        if (btn) btn.textContent = 'Pause Timer';
+        moveTimer.interval = setInterval(() => {
+          moveTimer.seconds--;
+          const el = document.getElementById('move-clock');
+          if (el) el.textContent = formatMMSS(moveTimer.seconds);
+          if (moveTimer.seconds <= 0) {
+            clearInterval(moveTimer.interval);
+            completeMovement();
+          }
+        }, 1000);
+      }
+    }
+
+    function completeMovement() {
+      const d = getDay();
+      d.movement.completed = true;
+      d.movement.minutes = 20;
+      persistData();
+      closeModal();
+      render();
+      showToast(`20 minutes of ${d.movement.type} done! Momentum beats perfection.`);
+    }
+
+    function openStressModal() {
+      const d = getDay();
+      openModal(`
+        <div class="stack">
+          <div class="between">
+            <div class="card-title">60-Second Stress Reset</div>
+            <button class="btn btn-sm btn-soft" onclick="closeModal()">✕</button>
+          </div>
+          <div class="breath-wrap">
+            <div id="breath-orb" class="breath-orb">Ready</div>
+            <div id="breath-status" style="font-size:12px;color:var(--slate-300);margin-bottom:10px;">4s Inhale · 4s Hold · 4s Exhale · 4s Hold</div>
+            <button id="breath-start-btn" class="btn btn-primary btn-sm" onclick="startBoxBreathing()">Start 60s Breathing</button>
+          </div>
+          <div>
+            <label class="label">Optional 1-Line Stress Dump</label>
+            <input id="stress-note-input" type="text" class="input" placeholder="Drop one stressor here so it's out of your head..." />
+          </div>
+          ${d.stress.notes.length ? `
+            <div class="stack-sm">
+              <div style="font-size:11px;font-weight:700;color:var(--slate-500);">Today's Stress Dumps</div>
+              ${d.stress.notes.map(n => `<div style="font-size:12px;padding:7px 10px;border-radius:10px;background:var(--slate-100);">${escapeHtml(n.text)} <span class="muted">(${n.time})</span></div>`).join('')}
+            </div>
+          ` : ''}
+          <button class="btn btn-emerald btn-full" onclick="completeStressReset()">Save & Complete Stress Reset</button>
+        </div>
+      `);
+    }
+
+    function startBoxBreathing() {
+      if (breathTimer.running) return;
+      breathTimer.running = true;
+      breathTimer.seconds = 60;
+      const phases = [
+        { text: 'Inhale (4s)', scale: 'scale(1.28)', color: '#38bdf8' },
+        { text: 'Hold (4s)', scale: 'scale(1.28)', color: '#10b981' },
+        { text: 'Exhale (4s)', scale: 'scale(0.92)', color: '#38bdf8' },
+        { text: 'Hold (4s)', scale: 'scale(0.92)', color: '#94a3b8' }
+      ];
+      let idx = 0;
+      const update = () => {
+        const orb = document.getElementById('breath-orb');
+        const st = document.getElementById('breath-status');
+        if (!orb || !st) return;
+        const p = phases[idx % 4];
+        orb.style.transform = p.scale;
+        orb.style.borderColor = p.color;
+        orb.textContent = p.text;
+        st.textContent = `${breathTimer.seconds}s remaining`;
+      };
+      update();
+      breathTimer.interval = setInterval(() => {
+        breathTimer.seconds--;
+        if (breathTimer.seconds % 4 === 0) idx++;
+        if (breathTimer.seconds <= 0) {
+          clearInterval(breathTimer.interval);
+          breathTimer.running = false;
+          completeStressReset();
+        } else {
+          update();
+        }
+      }, 1000);
+    }
+
+    function completeStressReset() {
+      const d = getDay();
+      const inp = document.getElementById('stress-note-input');
+      if (inp && inp.value.trim()) {
+        d.stress.notes.unshift({ text: inp.value.trim(), time: formatTimeNow() });
+      }
+      d.stress.completed = true;
+      persistData();
+      closeModal();
+      render();
+      showToast('Stress reset complete. Calm mind, steady choices.');
+    }
+
+    function openNextMealResetModal() {
+      const todayKey = getTodayKey();
+      const totals = getDayTotals(todayKey);
+      const target = Number(appData.targets.dailyCalories) || 1900;
+      const overage = Math.max(0, totals.calories - target);
+      const spread = overage > 0 ? Math.min(200, Math.round(overage / 3)) : 0;
+
+      openModal(`
+        <div class="stack">
+          <div class="between">
+            <span class="badge badge-emerald">Zero-Cliff Safety Net</span>
+            <button class="btn btn-sm btn-soft" onclick="closeModal()">✕</button>
+          </div>
+          <div class="card-title" style="font-size:18px;">Next-Meal Reset</div>
+          <p style="font-size:13px;color:var(--slate-600);line-height:1.5;">
+            One off-plan meal does <strong>not</strong> ruin your week. The all-or-nothing cliff is optional—you can step right around it right now without losing your daily habit wins.
+          </p>
+          <div style="padding:12px;border-radius:14px;background:var(--slate-50);border:1px solid var(--slate-200);font-size:12.5px;line-height:1.5;">
+            ${overage > 0
+              ? `<strong>Gentle 3-Day Smooth Adjustment:</strong> We can gently spread today's ${overage} kcal overage across the next 3 days (<strong>-${spread} kcal/day</strong>) so your 7-day bank stays right on pace.`
+              : `<strong>You're in a great spot:</strong> Lock in a calm, heart-healthy next meal—like grilled chicken or salmon with veggies and a glass of water.`}
+          </div>
+          <button class="btn btn-emerald btn-full" onclick="applyNextMealReset(${spread})">Reset & Move Forward</button>
+        </div>
+      `);
+    }
+
+    function applyNextMealReset(spread) {
+      const todayKey = getTodayKey();
+      if (spread > 0) {
+        for (let i = 1; i <= 3; i++) {
+          const futureDay = getDay(addDays(todayKey, i));
+          futureDay.resetAdjustment = spread;
+        }
+      }
+      persistData();
+      closeModal();
+      render();
+      showToast('Clean slate locked in. Onward to your next heart-healthy meal!');
+    }
+
+    function openEditAnchorsModal() {
+      openModal(`
+        <div class="stack">
+          <div class="between">
+            <div class="card-title">Edit "Why I’m Doing This"</div>
+            <button class="btn btn-sm btn-soft" onclick="closeModal()">✕</button>
+          </div>
+          <div class="stack-sm">
+            ${appData.anchors.map((a, i) => `
+              <input id="anchor-inp-${i}" type="text" class="input" value="${escapeHtml(a)}" />
+            `).join('')}
+          </div>
+          <button class="btn btn-primary btn-full" onclick="saveAnchors()">Save Anchors</button>
+        </div>
+      `);
+    }
+
+    function saveAnchors() {
+      const next = appData.anchors.map((_, i) => {
+        const el = document.getElementById(`anchor-inp-${i}`);
+        return el ? el.value.trim() : '';
+      }).filter(Boolean);
+      if (next.length) appData.anchors = next;
+      persistData();
+      closeModal();
+      render();
+      showToast('Motivation anchors updated.');
+    }
+
+    // =========================================================================
+    // MEALS, CLIENT-SIDE COMPRESSION & LIVE GEMINI VISION API
+    // =========================================================================
+    const DEMO_CLARIFIERS = {
+      label: {
+        name: 'Protein Bar & Toasted Bagel (Label)',
+        note: 'Nutrition label + bagel estimate. Adjust spread for saturated fat.',
+        baseCalories: 470,
+        baseSatFat: 5.5,
+        protein: 24,
+        questions: [
+          {
+            prompt: 'What spread is on the bagel?',
+            selectedIndex: 0,
+            options: [
+              { label: 'Light cream cheese (1 tbsp)', calDelta: 0, satFatDelta: 0 },
+              { label: 'Regular cream cheese (2 tbsp)', calDelta: 70, satFatDelta: 3.5 },
+              { label: 'No spread / dry', calDelta: -40, satFatDelta: -2.0 }
+            ]
+          },
+          {
+            prompt: 'How much of the bagel did you eat?',
+            selectedIndex: 0,
+            options: [
+              { label: 'Whole bagel (100%)', calDelta: 0, satFatDelta: 0 },
+              { label: 'Half bagel (50%)', calDelta: -135, satFatDelta: -1.0 }
+            ]
+          }
+        ]
+      },
+      chicken: {
+        name: 'Grilled Chicken, Rice & Veggies',
+        note: 'Great heart-healthy lean protein base. Cooking oil/butter drives saturated fat.',
+        baseCalories: 520,
+        baseSatFat: 2.5,
+        protein: 44,
+        questions: [
+          {
+            prompt: 'How was the chicken & veggies cooked?',
+            selectedIndex: 0,
+            options: [
+              { label: 'Olive oil / grilled', calDelta: 0, satFatDelta: 0 },
+              { label: 'Cooked in butter', calDelta: 95, satFatDelta: 6.0 },
+              { label: 'Air-fried / dry', calDelta: -45, satFatDelta: -0.5 }
+            ]
+          },
+          {
+            prompt: 'Portion of plate eaten?',
+            selectedIndex: 0,
+            options: [
+              { label: '100% of plate', calDelta: 0, satFatDelta: 0 },
+              { label: '75% of plate', calDelta: -130, satFatDelta: -0.5 }
+            ]
+          }
+        ]
+      },
+      buffalo: {
+        name: 'Buffalo Chicken Salad / Panini',
+        note: 'Watch creamy dressings & cheese—they are the main saturated fat sources.',
+        baseCalories: 560,
+        baseSatFat: 6.5,
+        protein: 38,
+        questions: [
+          {
+            prompt: 'Which dressing or sauce did you use?',
+            selectedIndex: 0,
+            options: [
+              { label: 'Light vinaigrette / buffalo only', calDelta: 0, satFatDelta: 0 },
+              { label: 'Ranch / Blue cheese (3 tbsp)', calDelta: 150, satFatDelta: 3.5 },
+              { label: 'Half dressing on side', calDelta: 65, satFatDelta: 1.5 }
+            ]
+          },
+          {
+            prompt: 'Was the chicken grilled or breaded?',
+            selectedIndex: 0,
+            options: [
+              { label: 'Grilled chicken', calDelta: 0, satFatDelta: 0 },
+              { label: 'Crispy / breaded', calDelta: 130, satFatDelta: 2.5 }
+            ]
+          }
+        ]
+      }
+    };
+
+    function loadDemoClarifier(key) {
+      activeClarifier = JSON.parse(JSON.stringify(DEMO_CLARIFIERS[key]));
+      render();
+    }
+
+    function selectClarifierAnswer(qIdx, oIdx) {
+      if (!activeClarifier) return;
+      activeClarifier.questions[qIdx].selectedIndex = oIdx;
+      render();
+    }
+
+    function cancelClarifier() {
+      activeClarifier = null;
+      render();
+    }
+
+    function saveClarifiedMeal() {
+      if (!activeClarifier) return;
+      const live = computeClarifiedNumbers(activeClarifier);
+      const d = getDay();
+      d.meals.push({
+        id: 'm_' + Date.now(),
+        name: activeClarifier.name,
+        calories: live.calories,
+        satFat: live.satFat,
+        protein: activeClarifier.protein || 0,
+        time: formatTimeNow()
+      });
+      activeClarifier = null;
+      persistData();
+      render();
+      showToast(`Saved meal: ${live.calories} kcal (${live.satFat}g sat fat).`);
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const maxW = 1024;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            resolve({ dataUrl, base64: dataUrl.split(',')[1] });
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleMealPhotoSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      event.target.value = '';
+
+      try {
+        const { dataUrl, base64 } = await compressImageFile(file);
+        if (!secrets.geminiApiKey || secrets.geminiApiKey.trim().length < 10) {
+          activeClarifier = JSON.parse(JSON.stringify(DEMO_CLARIFIERS.chicken));
+          activeClarifier.photoUrl = dataUrl;
+          activeClarifier.name = 'Photo Preview (Add Gemini Key in Settings for Live AI)';
+          render();
+          showToast('Add your free Gemini API key in Settings for live photo scanning.', 'ocean');
+          return;
+        }
+
+        photoAnalyzing = true;
+        render();
+
+        const model = secrets.geminiModel || 'gemini-2.5-flash';
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(secrets.geminiApiKey.trim())}`;
+
+        const prompt = `You are a heart-healthy nutrition assistant. Analyze this photo of either a food nutrition label/package OR a plated meal.
+Return ONLY valid JSON with this exact structure:
+{
+  "name": "Concise meal or product name",
+  "baseCalories": 450,
+  "baseSatFat": 4.0,
+  "protein": 28,
+  "note": "One short heart-healthy note (mentioning saturated fat if relevant)",
+  "questions": [
+    {
+      "prompt": "Short tap-to-answer clarification question (cooking oil/butter, sauce/dressing, portion eaten, or plate section)",
+      "selectedIndex": 0,
+      "options": [
+        { "label": "Most likely default", "calDelta": 0, "satFatDelta": 0 },
+        { "label": "Alternative option", "calDelta": 90, "satFatDelta": 3 },
+        { "label": "Lighter option", "calDelta": -60, "satFatDelta": -2 }
+      ]
+    }
+  ]
+}
+Include 2 to 3 helpful clarification questions with integer calDelta and satFatDelta values.`;
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              role: 'user',
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: 'image/jpeg', data: base64 } }
+              ]
+            }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`Gemini API ${res.status}: ${errText.slice(0, 120)}`);
+        }
+
+        const json = await res.json();
+        const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('Empty response from Gemini');
+
+        const parsed = JSON.parse(rawText);
+        parsed.photoUrl = dataUrl;
+        (parsed.questions || []).forEach(q => { if (typeof q.selectedIndex !== 'number') q.selectedIndex = 0; });
+        activeClarifier = parsed;
+        photoAnalyzing = false;
+        render();
+        showToast('Photo analyzed! Tap answers below to refine.');
+      } catch (err) {
+        photoAnalyzing = false;
+        render();
+        showToast(`Photo scan failed: ${err.message}`, 'amber');
+      }
+    }
+
+    function openManualMealModal(editId = null) {
+      const d = getDay();
+      const existing = editId ? d.meals.find(m => m.id === editId) : null;
+      openModal(`
+        <div class="stack">
+          <div class="between">
+            <div class="card-title">${existing ? 'Edit Meal' : 'Quick Manual Meal'}</div>
+            <button class="btn btn-sm btn-soft" onclick="closeModal()">✕</button>
+          </div>
+          <div>
+            <label class="label">Meal Name</label>
+            <input id="mm-name" type="text" class="input" placeholder="e.g., Salmon, Brown Rice & Broccoli" value="${existing ? escapeHtml(existing.name) : ''}" />
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="label">Calories (kcal)</label>
+              <input id="mm-cal" type="number" class="input" placeholder="520" value="${existing ? existing.calories : ''}" />
+            </div>
+            <div>
+              <label class="label">Saturated Fat (g)</label>
+              <input id="mm-sat" type="number" step="0.5" class="input" placeholder="3.5" value="${existing ? existing.satFat : ''}" />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="saveManualMeal('${editId || ''}')">${existing ? 'Update Meal' : 'Save Meal'}</button>
+        </div>
+      `);
+    }
+
+    function saveManualMeal(editId) {
+      const name = document.getElementById('mm-name').value.trim();
+      const calories = parseInt(document.getElementById('mm-cal').value, 10);
+      const satFat = parseFloat(document.getElementById('mm-sat').value || '0');
+      if (!name || isNaN(calories)) {
+        showToast('Please enter a meal name and calories.', 'amber');
+        return;
+      }
+      const d = getDay();
+      if (editId) {
+        const m = d.meals.find(x => x.id === editId);
+        if (m) { m.name = name; m.calories = calories; m.satFat = satFat; }
+      } else {
+        d.meals.push({ id: 'm_' + Date.now(), name, calories, satFat, time: formatTimeNow() });
+      }
+      persistData();
+      closeModal();
+      render();
+      showToast(`${editId ? 'Updated' : 'Logged'} ${name} (${calories} kcal).`);
+    }
+
+    function deleteMeal(id) {
+      const d = getDay();
+      d.meals = d.meals.filter(m => m.id !== id);
+      persistData();
+      render();
+    }
+
+    // =========================================================================
+    // PROGRESS & SHIRTS ACTIONS
+    // =========================================================================
+    function addWeighIn() {
+      const date = document.getElementById('w-date').value;
+      const weight = parseFloat(document.getElementById('w-val').value);
+      if (!date || isNaN(weight) || weight < 80 || weight > 400) {
+        showToast('Enter a valid date and weight in lbs.', 'amber');
+        return;
+      }
+      const idx = appData.weights.findIndex(w => w.date === date);
+      if (idx >= 0) appData.weights[idx].weight = weight;
+      else appData.weights.push({ date, weight });
+      persistData();
+      render();
+      showToast(`Weigh-in saved: ${weight.toFixed(1)} lbs.`);
+    }
+
+    function deleteWeighIn(date) {
+      appData.weights = appData.weights.filter(w => w.date !== date);
+      persistData();
+      render();
+    }
+
+    function toggleShirt(id) {
+      const s = appData.shirts.find(x => x.id === id);
+      if (!s) return;
+      s.checked = !s.checked;
+      s.date = s.checked ? getTodayKey() : null;
+      persistData();
+      render();
+      if (s.checked) showToast(`"${s.name}" fits again! Awesome milestone!`);
+    }
+
+    function addShirt() {
+      const inp = document.getElementById('new-shirt-input');
+      const name = inp ? inp.value.trim() : '';
+      if (!name) return;
+      appData.shirts.push({ id: 'sh_' + Date.now(), name, checked: false, date: null });
+      persistData();
+      render();
+      showToast(`Added "${name}" to your shirt fit list.`);
+    }
+
+    function deleteShirt(id) {
+      appData.shirts = appData.shirts.filter(s => s.id !== id);
+      persistData();
+      render();
+    }
+
+    // =========================================================================
+    // ALCOHOL & POST-DRINK SNACK SHIELD ACTIONS
+    // =========================================================================
+    function toggleDryDay(dayName) {
+      const arr = appData.alcoholPolicy.dryDays;
+      const idx = arr.indexOf(dayName);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(dayName);
+      persistData();
+      render();
+    }
+
+    function claimAlcoholFreeWin() {
+      const d = getDay();
+      if (d.alcoholFreeClaimed) return;
+      d.alcoholFreeClaimed = true;
+      appData.alcoholPolicy.dryStreak = (appData.alcoholPolicy.dryStreak || 0) + 1;
+      persistData();
+      render();
+      showToast(`Alcohol-free night win claimed! Streak: ${appData.alcoholPolicy.dryStreak} nights.`);
+    }
+
+    function attemptLogDrink(name, cals) {
+      const todayName = getDayShortName(getTodayKey());
+      const isLocked = appData.alcoholPolicy.dryDays.includes(todayName);
+      if (isLocked) {
+        openModal(`
+          <div class="stack">
+            <div class="between">
+              <span class="badge badge-amber">Gentle Weekday Check-In</span>
+              <button class="btn btn-sm btn-soft" onclick="closeModal()">✕</button>
+            </div>
+            <div class="card-title">${todayName} is set as Alcohol-Free</div>
+            <p style="font-size:13px;color:var(--slate-600);line-height:1.5;">
+              No shame—honest tracking always beats hiding it. Would you like to skip this drink and keep your streak, or log <strong>${escapeHtml(name)} (${cals} kcal)</strong> and activate the Snack Shield?
+            </p>
+            <button class="btn btn-emerald btn-full" onclick="closeModal();showToast('Skipped drink—great self-control!')">Skip Drink & Keep Streak</button>
+            <button class="btn btn-soft btn-full" onclick="commitDrink('${escapeHtml(name)}', ${cals})">Log Honestly & Open Snack Shield</button>
+          </div>
+        `);
+      } else {
+        commitDrink(name, cals);
+      }
+    }
+
+    function logCustomDrink() {
+      const name = document.getElementById('custom-dr-name').value.trim();
+      const cals = parseInt(document.getElementById('custom-dr-cal').value, 10);
+      if (!name || isNaN(cals)) {
+        showToast('Enter a drink name and calories.', 'amber');
+        return;
+      }
+      if (cals > 95) {
+        showToast(`Heads up: ${cals} kcal is above your 95 kcal light-drink target.`, 'amber');
+      }
+      attemptLogDrink(name, cals);
+    }
+
+    function commitDrink(name, cals) {
+      const d = getDay();
+      d.drinks.push({ id: 'dr_' + Date.now(), name, calories: cals, time: formatTimeNow() });
+      persistData();
+      closeModal();
+      render();
+      openSnackShieldModal();
+    }
+
+    function deleteDrink(id) {
+      const d = getDay();
+      d.drinks = d.drinks.filter(x => x.id !== id);
+      persistData();
+      render();
+    }
+
+    function openSnackShieldModal() {
+      openModal(`
+        <div class="stack">
+          <div class="between">
+            <span class="badge badge-ocean">3-Step Post-Drink Snack Shield</span>
+            <button class="btn btn-sm btn-soft" onclick="closeModal()">✕</button>
+          </div>
+          <div class="card-title">Interrupt the Drink → Snack Cue</div>
+
+          <!-- Step 1 -->
+          <div style="padding:12px;border-radius:14px;background:var(--ocean-50);border:1px solid rgba(2,132,199,0.22);" class="between">
+            <div>
+              <div style="font-size:13px;font-weight:800;">1. Drink 16 oz Cold Water Now</div>
+              <div style="font-size:11.5px;color:var(--slate-600);">Adds +2 glasses to today's water</div>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="addWater(2);this.textContent='Done ✓';this.disabled=true;">Check</button>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="stack-sm">
+            <div style="font-size:12.5px;font-weight:800;">2. Hunger vs. Habit — Pre-Approved Options:</div>
+            <button class="chip" style="text-align:left;padding:9px 12px;" onclick="logShieldSwap('Sparkling Water + Lime', 0, 0)">🍋 Sparkling Water + Lime (0 kcal · 0g sat fat)</button>
+            <button class="chip" style="text-align:left;padding:9px 12px;" onclick="logShieldSwap('Pickles & Crisp Veggies', 35, 0)">🥒 Pickles & Crisp Veggies (35 kcal · 0g sat fat)</button>
+            <button class="chip" style="text-align:left;padding:9px 12px;" onclick="logShieldSwap('Air-Popped Popcorn (3 cups)', 95, 0)">🍿 Air-Popped Popcorn (95 kcal · 0g sat fat)</button>
+            <button class="chip" style="text-align:left;padding:9px 12px;" onclick="showToast('Great awareness—just the alcohol cue, not real hunger!','ocean')">🧠 Not hungry — just the alcohol cue</button>
+          </div>
+
+          <!-- Step 3 -->
+          <button class="btn btn-emerald btn-full" style="padding:14px;" onclick="lockKitchenClosed()">
+            3. Kitchen Closed for the Night ✓
+          </button>
+        </div>
+      `);
+    }
+
+    function logShieldSwap(name, cals, satFat) {
+      const d = getDay();
+      if (cals > 0) {
+        d.meals.push({ id: 'm_' + Date.now(), name, calories: cals, satFat, time: formatTimeNow() });
+        persistData();
+      }
+      showToast(`Smart low-sat-fat choice: ${name}.`);
+    }
+
+    function lockKitchenClosed() {
+      const d = getDay();
+      d.kitchenClosed = true;
+      persistData();
+      closeModal();
+      render();
+      showToast('Kitchen closed for the night! Huge win for tomorrow morning.');
+    }
+
+    // =========================================================================
+    // SETTINGS, GEMINI TEST, SUPABASE CLOUD SYNC, & JSON BACKUP/RESTORE
+    // =========================================================================
+    const SUPABASE_SQL = `create table if not exists public.health_sync (
+  id text primary key,
+  payload jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.health_sync enable row level security;
+create policy "Allow anon sync" on public.health_sync
+  for all to anon using (true) with check (true);`;
+
+    function openSettingsModal(section = 'gemini') {
+      const lastSync = secrets.lastSyncedAt ? new Date(secrets.lastSyncedAt).toLocaleString() : 'Never';
+      openModal(`
+        <div class="stack">
+          <div class="between">
+            <div class="card-title" style="font-size:17px;">Settings & Cloud Sync</div>
+            <button class="btn btn-sm btn-soft" onclick="closeModal()">✕</button>
+          </div>
+
+          <!-- Section A: Gemini AI -->
+          <div class="card" style="padding:13px;background:var(--slate-50);">
+            <div class="card-title" style="font-size:14px;margin-bottom:8px;">A. Gemini AI Meal Scanner</div>
+            <div class="stack-sm">
+              <div>
+                <label class="label">Gemini API Key (stored only on this device)</label>
+                <input id="set-gem-key" type="password" class="input" placeholder="AIza..." value="${escapeHtml(secrets.geminiApiKey)}" />
+              </div>
+              <div>
+                <label class="label">Vision Model</label>
+                <select id="set-gem-model" class="select">
+                  <option value="gemini-2.5-flash" ${secrets.geminiModel === 'gemini-2.5-flash' ? 'selected' : ''}>gemini-2.5-flash (Recommended)</option>
+                  <option value="gemini-2.0-flash" ${secrets.geminiModel === 'gemini-2.0-flash' ? 'selected' : ''}>gemini-2.0-flash (Fallback)</option>
+                </select>
+              </div>
+              <div class="row">
+                <button class="btn btn-primary btn-sm" style="flex:1;" onclick="saveGeminiSettings()">Save Key</button>
+                <button class="btn btn-soft btn-sm" onclick="testGeminiKey()">Test API Key</button>
+              </div>
+              <div id="gem-test-status" style="font-size:11.5px;font-weight:700;"></div>
+            </div>
+          </div>
+
+          <!-- Section B: Supabase Cloud Sync -->
+          <div class="card" style="padding:13px;background:var(--slate-50);">
+            <div class="between" style="margin-bottom:8px;">
+              <div class="card-title" style="font-size:14px;">B. Supabase Sync (iPhone ↔ PC)</div>
+              <span class="muted">Last: ${escapeHtml(lastSync)}</span>
+            </div>
+            <div class="stack-sm">
+              <div>
+                <label class="label">Supabase Project URL</label>
+                <input id="set-sb-url" type="url" class="input" placeholder="https://xxxx.supabase.co" value="${escapeHtml(secrets.supabaseUrl)}" />
+              </div>
+              <div>
+                <label class="label">Supabase Anon Public Key</label>
+                <input id="set-sb-key" type="password" class="input" placeholder="eyJhbGci..." value="${escapeHtml(secrets.supabaseAnonKey)}" />
+              </div>
+              <div class="grid-2">
+                <div>
+                  <label class="label">Sync Profile ID</label>
+                  <input id="set-sb-id" type="text" class="input" value="${escapeHtml(secrets.syncProfileId)}" />
+                </div>
+                <div style="display:flex;align-items:flex-end;">
+                  <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;padding:10px 4px;cursor:pointer;">
+                    <input id="set-sb-auto" type="checkbox" ${secrets.autoSync ? 'checked' : ''} />
+                    Auto-Sync
+                  </label>
+                </div>
+              </div>
+              <div class="grid-3">
+                <button class="btn btn-primary btn-sm" onclick="saveAndTestSupabase()">Save & Test</button>
+                <button class="btn btn-soft btn-sm" onclick="pushToSupabase(false)">Push Now</button>
+                <button class="btn btn-soft btn-sm" onclick="pullFromSupabase(false)">Pull Now</button>
+              </div>
+              <div id="sb-test-status" style="font-size:11.5px;font-weight:700;"></div>
+              <details style="margin-top:4px;">
+                <summary style="font-size:11.5px;font-weight:700;color:var(--ocean-600);cursor:pointer;">Show Supabase Table SQL</summary>
+                <pre class="sql-box">${escapeHtml(SUPABASE_SQL)}</pre>
+                <button class="btn btn-sm btn-soft" style="margin-top:6px;" onclick="copySqlSnippet()">Copy SQL</button>
+              </details>
+            </div>
+          </div>
+
+          <!-- Section C: Backup & Restore -->
+          <div class="card" style="padding:13px;background:var(--slate-50);">
+            <div class="card-title" style="font-size:14px;margin-bottom:6px;">C. Backup & Restore (JSON)</div>
+            <div class="card-sub" style="margin-bottom:8px;">Exports all logs & weights (excludes API/Supabase keys).</div>
+            <div class="grid-2">
+              <button class="btn btn-navy btn-sm" onclick="downloadBackupJson()">Download Backup</button>
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                Restore Backup
+                <input type="file" accept="application/json,.json" style="display:none;" onchange="handleRestoreFile(event)" />
+              </label>
+            </div>
+            <button class="btn btn-soft btn-sm btn-full" style="margin-top:8px;" onclick="downloadAppIconPng()">Download icon-180.png (Optional for GitHub)</button>
+          </div>
+
+          <!-- Section D: Personal Targets -->
+          <div class="card" style="padding:13px;background:var(--slate-50);">
+            <div class="card-title" style="font-size:14px;margin-bottom:8px;">D. Personal Targets</div>
+            <div class="grid-2">
+              <div>
+                <label class="label">Daily Calories</label>
+                <input id="set-t-cal" type="number" class="input" value="${appData.targets.dailyCalories}" />
+              </div>
+              <div>
+                <label class="label">Sat Fat Limit (g)</label>
+                <input id="set-t-sat" type="number" class="input" value="${appData.targets.satFatLimit}" />
+              </div>
+              <div>
+                <label class="label">Water Goal (glasses)</label>
+                <input id="set-t-water" type="number" class="input" value="${appData.targets.waterGlasses}" />
+              </div>
+              <div>
+                <label class="label">Goal Weight (lbs)</label>
+                <input id="set-t-weight" type="number" step="0.1" class="input" value="${appData.targets.goalWeight}" />
+              </div>
+            </div>
+            <div style="margin-top:8px;">
+              <label class="label">Target Date</label>
+              <input id="set-t-date" type="date" class="input" value="${appData.targets.targetDate}" />
+            </div>
+            <button class="btn btn-emerald btn-sm btn-full" style="margin-top:10px;" onclick="saveTargets()">Save Targets</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveGeminiSettings() {
+      secrets.geminiApiKey = document.getElementById('set-gem-key').value.trim();
+      secrets.geminiModel = document.getElementById('set-gem-model').value;
+      persistSecrets();
+      showToast('Gemini settings saved locally.');
+    }
+
+    async function testGeminiKey() {
+      saveGeminiSettings();
+      const st = document.getElementById('gem-test-status');
+      if (!secrets.geminiApiKey) {
+        if (st) { st.style.color = 'var(--amber-600)'; st.textContent = 'Enter a Gemini API key first.'; }
+        return;
+      }
+      if (st) { st.style.color = 'var(--ocean-600)'; st.textContent = 'Testing key...'; }
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(secrets.geminiModel)}:generateContent?key=${encodeURIComponent(secrets.geminiApiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Reply with OK' }] }] })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (st) { st.style.color = 'var(--emerald-600)'; st.textContent = '✓ API Key valid and ready for meal photos!'; }
+      } catch (e) {
+        if (st) { st.style.color = 'var(--amber-600)'; st.textContent = `Key test failed: ${e.message}`; }
+      }
+    }
+
+    function readSupabaseInputs() {
+      const urlEl = document.getElementById('set-sb-url');
+      if (!urlEl) return;
+      secrets.supabaseUrl = urlEl.value.trim().replace(/\/+$/, '');
+      secrets.supabaseAnonKey = document.getElementById('set-sb-key').value.trim();
+      secrets.syncProfileId = document.getElementById('set-sb-id').value.trim() || 'ryan-main';
+      secrets.autoSync = document.getElementById('set-sb-auto').checked;
+      persistSecrets();
+    }
+
+    async function saveAndTestSupabase() {
+      readSupabaseInputs();
+      await pushToSupabase(false);
+    }
+
+    async function pushToSupabase(silent = false) {
+      if (!secrets.supabaseUrl || !secrets.supabaseAnonKey) {
+        if (!silent) showToast('Enter Supabase URL and Anon Key first.', 'amber');
+        return;
+      }
+      syncStatus = 'syncing';
+      updateSyncPill();
+      const st = document.getElementById('sb-test-status');
+      if (st && !silent) { st.style.color = 'var(--ocean-600)'; st.textContent = 'Pushing to Supabase...'; }
+
+      try {
+        const endpoint = `${secrets.supabaseUrl}/rest/v1/health_sync`;
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': secrets.supabaseAnonKey,
+            'Authorization': `Bearer ${secrets.supabaseAnonKey}`,
+            'Prefer': 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify({
+            id: secrets.syncProfileId || 'ryan-main',
+            payload: appData,
+            updated_at: appData.updatedAt
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        secrets.lastSyncedAt = new Date().toISOString();
+        syncStatus = 'synced';
+        persistSecrets();
+        if (st && !silent) { st.style.color = 'var(--emerald-600)'; st.textContent = '✓ Synced to Supabase cloud!'; }
+        if (!silent) showToast('Cloud sync push complete.');
+      } catch (e) {
+        syncStatus = 'error';
+        updateSyncPill();
+        if (st && !silent) { st.style.color = 'var(--amber-600)'; st.textContent = `Sync failed: ${e.message}`; }
+        if (!silent) showToast(`Supabase push failed: ${e.message}`, 'amber');
+      }
+    }
+
+    async function pullFromSupabase(silent = false) {
+      if (!secrets.supabaseUrl || !secrets.supabaseAnonKey) {
+        if (!silent) showToast('Enter Supabase URL and Anon Key first.', 'amber');
+        return;
+      }
+      syncStatus = 'syncing';
+      updateSyncPill();
+      try {
+        const id = encodeURIComponent(secrets.syncProfileId || 'ryan-main');
+        const endpoint = `${secrets.supabaseUrl}/rest/v1/health_sync?id=eq.${id}&select=payload,updated_at`;
+        const res = await fetch(endpoint, {
+          headers: {
+            'apikey': secrets.supabaseAnonKey,
+            'Authorization': `Bearer ${secrets.supabaseAnonKey}`
+          }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = await res.json();
+        if (rows && rows.length > 0 && rows[0].payload) {
+          const cloudTime = new Date(rows[0].updated_at || 0).getTime();
+          const localTime = new Date(appData.updatedAt || 0).getTime();
+          if (!silent || cloudTime > localTime) {
+            appData = { ...createDefaultData(), ...rows[0].payload };
+            persistData(false);
+            render();
+            if (!silent) showToast('Pulled latest data from Supabase!');
+          }
+        } else if (!silent) {
+          showToast('No cloud record found yet—try Push Now first.', 'ocean');
+        }
+        secrets.lastSyncedAt = new Date().toISOString();
+        syncStatus = 'synced';
+        persistSecrets();
+      } catch (e) {
+        syncStatus = 'error';
+        updateSyncPill();
+        if (!silent) showToast(`Supabase pull failed: ${e.message}`, 'amber');
+      }
+    }
+
+    function copySqlSnippet() {
+      const ta = document.createElement('textarea');
+      ta.value = SUPABASE_SQL;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Supabase SQL copied to clipboard!');
+      } catch (e) {
+        showToast('Select and copy the SQL text manually.', 'ocean');
+      }
+      ta.remove();
+    }
+
+    function downloadBackupJson() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ryans-health-backup-${getTodayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON downloaded (API keys excluded).');
+    }
+
+    function handleRestoreFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object' || !parsed.targets) {
+            throw new Error('Invalid backup file structure');
+          }
+          appData = { ...createDefaultData(), ...parsed };
+          persistData();
+          closeModal();
+          render();
+          showToast('Backup restored successfully!');
+        } catch (err) {
+          showToast(`Restore failed: ${err.message}`, 'amber');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadAppIconPng() {
+      if (!window.__RYAN_APP_ICON_PNG__) return;
+      const a = document.createElement('a');
+      a.href = window.__RYAN_APP_ICON_PNG__;
+      a.download = 'icon-180.png';
+      a.click();
+      showToast('Downloaded icon-180.png.');
+    }
+
+    function saveTargets() {
+      appData.targets.dailyCalories = parseInt(document.getElementById('set-t-cal').value, 10) || 1900;
+      appData.targets.satFatLimit = parseInt(document.getElementById('set-t-sat').value, 10) || 13;
+      appData.targets.waterGlasses = parseInt(document.getElementById('set-t-water').value, 10) || 10;
+      appData.targets.goalWeight = parseFloat(document.getElementById('set-t-weight').value) || 160.0;
+      appData.targets.targetDate = document.getElementById('set-t-date').value || '2027-05-01';
+      persistData();
+      closeModal();
+      render();
+      showToast('Personal targets updated.');
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    render();
+    if (secrets.autoSync && secrets.supabaseUrl && secrets.supabaseAnonKey) {
+      pullFromSupabase(true);
+    }
+  </script>
+</body>
+</html>
