@@ -837,7 +837,7 @@
     function createDefaultSecrets() {
       return {
         geminiApiKey: '',
-        geminiModel: 'gemini-2.5-flash',
+        geminiModel: 'gemini-3.8-flash',
         supabaseUrl: '',
         supabaseAnonKey: '',
         syncProfileId: 'ryan-main',
@@ -2236,8 +2236,9 @@
         photoAnalyzing = true;
         render();
 
-        const model = secrets.geminiModel || 'gemini-2.5-flash';
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(secrets.geminiApiKey.trim())}`;
+        const model = secrets.geminiModel || 'gemini-3.8-flash';
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
 
         const prompt = `You are a heart-healthy nutrition assistant. Analyze this photo of either a food nutrition label/package OR a plated meal.
 Return ONLY valid JSON with this exact structure:
@@ -2263,7 +2264,10 @@ Include 2 to 3 helpful clarification questions with integer calDelta and satFatD
 
         const res = await fetch(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': secrets.geminiApiKey.trim()
+          },
           body: JSON.stringify({
             contents: [{
               role: 'user',
@@ -2557,17 +2561,18 @@ create policy "Allow anon sync" on public.health_sync
           <div class="card" style="padding:13px;background:var(--slate-50);">
             <div class="card-title" style="font-size:14px;margin-bottom:8px;">A. Gemini AI Meal Scanner</div>
             <div class="stack-sm">
-              <div>
+                            <div>
                 <label class="label">Gemini API Key (stored only on this device)</label>
-                <input id="set-gem-key" type="password" class="input" placeholder="AIza..." value="${escapeHtml(secrets.geminiApiKey)}" />
+                <input id="set-gem-key" type="password" class="input" placeholder="AQ...." value="${escapeHtml(secrets.geminiApiKey)}" />
               </div>
               <div>
                 <label class="label">Vision Model</label>
                 <select id="set-gem-model" class="select">
-                  <option value="gemini-2.5-flash" ${secrets.geminiModel === 'gemini-2.5-flash' ? 'selected' : ''}>gemini-2.5-flash (Recommended)</option>
-                  <option value="gemini-2.0-flash" ${secrets.geminiModel === 'gemini-2.0-flash' ? 'selected' : ''}>gemini-2.0-flash (Fallback)</option>
+                  <option value="gemini-3.8-flash" ${secrets.geminiModel === 'gemini-3.8-flash' ? 'selected' : ''}>gemini-3.8-flash (Recommended)</option>
+                  <option value="gemini-3.5-flash-lite" ${secrets.geminiModel === 'gemini-3.5-flash-lite' ? 'selected' : ''}>gemini-3.5-flash-lite (Fast / High Limit)</option>
                 </select>
               </div>
+
               <div class="row">
                 <button class="btn btn-primary btn-sm" style="flex:1;" onclick="saveGeminiSettings()">Save Key</button>
                 <button class="btn btn-soft btn-sm" onclick="testGeminiKey()">Test API Key</button>
@@ -2669,7 +2674,7 @@ create policy "Allow anon sync" on public.health_sync
       showToast('Gemini settings saved locally.');
     }
 
-    async function testGeminiKey() {
+        async function testGeminiKey() {
       saveGeminiSettings();
       const st = document.getElementById('gem-test-status');
       if (!secrets.geminiApiKey) {
@@ -2678,18 +2683,26 @@ create policy "Allow anon sync" on public.health_sync
       }
       if (st) { st.style.color = 'var(--ocean-600)'; st.textContent = 'Testing key...'; }
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(secrets.geminiModel)}:generateContent?key=${encodeURIComponent(secrets.geminiApiKey)}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(secrets.geminiModel)}:generateContent`;
         const res = await fetch(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': secrets.geminiApiKey.trim()
+          },
           body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Reply with OK' }] }] })
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        if (st) { st.style.color = 'var(--emerald-600)'; st.textContent = '✓ API Key valid and ready for meal photos!'; }
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          const detail = errData?.error?.message ? ` — ${errData.error.message}` : '';
+          throw new Error(`HTTP ${res.status}${detail}`);
+        }
+        if (st) { st.style.color = 'var(--emerald-600)'; st.textContent = `✓ API Key valid (${secrets.geminiModel}) and ready for meal photos!`; }
       } catch (e) {
         if (st) { st.style.color = 'var(--amber-600)'; st.textContent = `Key test failed: ${e.message}`; }
       }
     }
+
 
     function readSupabaseInputs() {
       const urlEl = document.getElementById('set-sb-url');
