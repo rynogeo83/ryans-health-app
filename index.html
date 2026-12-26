@@ -2731,14 +2731,14 @@ create policy "Allow anon sync" on public.health_sync
 
       try {
         const endpoint = `${secrets.supabaseUrl}/rest/v1/health_sync`;
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': secrets.supabaseAnonKey,
-            'Authorization': `Bearer ${secrets.supabaseAnonKey}`,
-            'Prefer': 'resolution=merge-duplicates'
-          },
+             const res = await fetch(endpoint, {
+       method: 'POST',
+       headers: {
+         'Content-Type': 'application/json',
+         'apikey': secrets.supabaseAnonKey,
+         'Prefer': 'resolution=merge-duplicates'
+       },
+
           body: JSON.stringify({
             id: secrets.syncProfileId || 'ryan-main',
             payload: appData,
@@ -2759,22 +2759,23 @@ create policy "Allow anon sync" on public.health_sync
       }
     }
 
-    async function pullFromSupabase(silent = false) {
-      if (!secrets.supabaseUrl || !secrets.supabaseAnonKey) {
-        if (!silent) showToast('Enter Supabase URL and Anon Key first.', 'amber');
-        return;
-      }
-      syncStatus = 'syncing';
-      updateSyncPill();
-      try {
-        const id = encodeURIComponent(secrets.syncProfileId || 'ryan-main');
-        const endpoint = `${secrets.supabaseUrl}/rest/v1/health_sync?id=eq.${id}&select=payload,updated_at`;
-        const res = await fetch(endpoint, {
-          headers: {
-            'apikey': secrets.supabaseAnonKey,
-            'Authorization': `Bearer ${secrets.supabaseAnonKey}`
-          }
-        });
+     async function pullFromSupabase(silent = false) {
+   if (!silent) readSupabaseInputs();
+   if (!secrets.supabaseUrl || !secrets.supabaseAnonKey) {
+     if (!silent) showToast('Enter Supabase URL and Anon Key first.', 'amber');
+     return;
+   }
+   syncStatus = 'syncing';
+   updateSyncPill();
+   try {
+     const id = encodeURIComponent(secrets.syncProfileId || 'ryan-main');
+     const endpoint = `${secrets.supabaseUrl}/rest/v1/health_sync?id=eq.${id}&select=payload,updated_at`;
+     const res = await fetch(endpoint, {
+       headers: {
+         'apikey': secrets.supabaseAnonKey
+       }
+     });
+
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const rows = await res.json();
         if (rows && rows.length > 0 && rows[0].payload) {
