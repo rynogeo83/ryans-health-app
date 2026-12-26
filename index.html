@@ -25,7 +25,6 @@
         c.height = 180;
         const ctx = c.getContext('2d');
 
-        // Navy gradient background
         const bg = ctx.createLinearGradient(0, 0, 180, 180);
         bg.addColorStop(0, '#0f172a');
         bg.addColorStop(1, '#1e293b');
@@ -34,7 +33,6 @@
         ctx.roundRect ? ctx.roundRect(0, 0, 180, 180, 38) : ctx.rect(0, 0, 180, 180);
         ctx.fill();
 
-        // Subtle radial glow
         const glow = ctx.createRadialGradient(90, 86, 8, 90, 86, 78);
         glow.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
         glow.addColorStop(0.6, 'rgba(16, 185, 129, 0.10)');
@@ -42,7 +40,6 @@
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, 180, 180);
 
-        // Heart outline (emerald to cyan)
         const hGrad = ctx.createLinearGradient(42, 46, 138, 134);
         hGrad.addColorStop(0, '#10b981');
         hGrad.addColorStop(1, '#38bdf8');
@@ -59,7 +56,6 @@
         ctx.closePath();
         ctx.stroke();
 
-        // Pulse line
         ctx.strokeStyle = '#38bdf8';
         ctx.lineWidth = 6.5;
         ctx.beginPath();
@@ -72,7 +68,6 @@
         ctx.lineTo(134, 88);
         ctx.stroke();
 
-        // Subtle "R" monogram at bottom right
         ctx.fillStyle = 'rgba(248, 250, 252, 0.85)';
         ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
         ctx.textAlign = 'right';
@@ -95,7 +90,7 @@
 
   <style>
     /* =========================================================================
-       DESIGN TOKENS & RESET (Zero external CSS dependencies, instant offline)
+       DESIGN TOKENS & RESET
        ========================================================================= */
     :root {
       --navy-950: #090f1d;
@@ -144,7 +139,6 @@
       overscroll-behavior-y: none;
     }
 
-    /* App Shell: Full-bleed on iPhone, framed phone preview on desktop */
     .app-shell {
       position: relative;
       width: 100%;
@@ -172,7 +166,6 @@
       }
     }
 
-    /* Sticky Top Header with iOS Safe Area */
     .app-header {
       background: var(--navy-900);
       color: #fff;
@@ -272,7 +265,6 @@
     .icon-btn:active { transform: scale(0.95); }
     .icon-btn:hover { background: var(--navy-700); }
 
-    /* Main Scrollable Content */
     .main-scroll {
       flex: 1;
       overflow-y: auto;
@@ -284,7 +276,6 @@
     }
     .main-scroll::-webkit-scrollbar { display: none; }
 
-    /* Bottom Navigation Bar */
     .bottom-nav {
       position: absolute;
       bottom: 0;
@@ -324,7 +315,6 @@
       font-weight: 700;
     }
 
-    /* Cards & Typography */
     .card {
       background: #fff;
       border-radius: var(--radius-xl);
@@ -378,7 +368,6 @@
     .badge-slate { background: var(--slate-100); color: var(--slate-600); }
     .badge-navy { background: rgba(56, 189, 248, 0.16); color: var(--ocean-400); }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -396,6 +385,7 @@
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 8px; }
     .btn-full { width: 100%; }
 
     .btn-primary { background: var(--ocean-600); color: #fff; }
@@ -409,7 +399,6 @@
     .btn-soft:hover { background: var(--slate-200); }
     .btn-ghost-dark { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.14); }
 
-    /* Progress Bars */
     .progress-track {
       width: 100%;
       height: 11px;
@@ -426,7 +415,6 @@
     .fill-emerald { background: linear-gradient(90deg, var(--emerald-600), var(--emerald-500)); }
     .fill-amber { background: linear-gradient(90deg, var(--amber-600), var(--amber-500)); }
 
-    /* Inputs */
     .input, .select {
       width: 100%;
       padding: 10px 12px;
@@ -443,6 +431,11 @@
       border-color: var(--ocean-500);
       background: #fff;
     }
+    .input-sm {
+      padding: 7px 9px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
 
     .label {
       display: block;
@@ -452,7 +445,6 @@
       margin-bottom: 5px;
     }
 
-    /* 6 Habit Tiles Grid */
     .habit-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -525,6 +517,7 @@
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
+      font-family: inherit;
     }
     .chip.active {
       background: var(--ocean-600);
@@ -542,7 +535,64 @@
       color: #fff;
     }
 
-    /* Toast */
+    /* Meal Builder & Macro Strip Helpers */
+    .macro-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .macro-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+    .macro-box .m-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+    .macro-box .m-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+    .meal-item-card {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+    }
+    .star-btn {
+      border: 1px solid var(--slate-200);
+      background: #fff;
+      color: var(--slate-500);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .star-btn.saved {
+      background: var(--amber-50);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--amber-600);
+    }
+    .saved-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+    }
+
     .toast-host {
       position: absolute;
       top: calc(68px + env(safe-area-inset-top, 0px));
@@ -578,7 +628,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Modal Overlay */
     .modal-backdrop {
       position: absolute;
       inset: 0;
@@ -595,7 +644,7 @@
 
     .modal-sheet {
       width: 100%;
-      max-height: 88%;
+      max-height: 92%;
       background: #fff;
       border-radius: 26px;
       padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
@@ -609,7 +658,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Breathing Circle */
     .breath-wrap {
       display: flex;
       flex-direction: column;
@@ -635,13 +683,13 @@
       margin: 14px 0;
     }
 
-    /* Utility Helpers */
     .row { display: flex; align-items: center; gap: 8px; }
     .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .stack { display: flex; flex-direction: column; gap: 10px; }
     .stack-sm { display: flex; flex-direction: column; gap: 6px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .muted { color: var(--slate-500); font-size: 12px; }
     .divider { height: 1px; background: var(--slate-200); margin: 10px 0; }
@@ -735,10 +783,12 @@
 
   <script>
     // =========================================================================
-    // STORAGE KEYS & DATE UTILITIES
+    // STORAGE KEYS & DATE/TIME UTILITIES
     // =========================================================================
     const DATA_KEY = 'ryans_health_pwa_data_v2';
-    const SECRETS_KEY = 'ryans_health_pwa_secrets_v2'; // Never exported in JSON backups or synced to Supabase
+    const SECRETS_KEY = 'ryans_health_pwa_secrets_v2';
+    const MEAL_CATEGORIES = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
+    const QUICK_PORTIONS = ['4 oz', '6 oz', '8 oz', '1 cup', '1/2 cup', '1 tbsp', '1 piece'];
 
     function getLocalDateKey(dateObj = new Date()) {
       const y = dateObj.getFullYear();
@@ -766,13 +816,47 @@
       return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()];
     }
 
+    function getTime24Now() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function formatTime12(timeStr) {
+      if (!timeStr) return formatTimeNow();
+      if (/[AP]M/i.test(timeStr)) return timeStr;
+      const parts = String(timeStr).split(':');
+      if (parts.length < 2) return timeStr;
+      let h = parseInt(parts[0], 10);
+      const m = parts[1].slice(0, 2);
+      if (isNaN(h)) return timeStr;
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${h}:${m} ${ampm}`;
+    }
+
     function formatTimeNow() {
       return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+
+    function getDefaultMealCategory() {
+      const h = new Date().getHours();
+      if (h < 10) return 'Breakfast';
+      if (h < 15) return 'Lunch';
+      if (h < 17) return 'Snack';
+      return 'Dinner';
     }
 
     function formatMMSS(sec) {
       const s = Math.max(0, Math.floor(sec));
       return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function round1(val) {
+      return Math.max(0, Number((Number(val) || 0).toFixed(1)));
+    }
+
+    function round0(val) {
+      return Math.max(0, Math.round(Number(val) || 0));
     }
 
     function escapeHtml(str) {
@@ -795,10 +879,10 @@
         movement: { completed: false, type: 'Walk', minutes: 0 },
         sertraline: { taken: false, time: null, snoozedUntil: null },
         stress: { completed: false, notes: [] },
-        heartManualOverride: null, // null = auto, true/false = manual toggle
+        heartManualOverride: null,
         alcoholFreeClaimed: false,
         kitchenClosed: false,
-        resetAdjustment: 0 // gentle calorie adjustment applied from a Next-Meal Reset
+        resetAdjustment: 0
       };
     }
 
@@ -830,6 +914,7 @@
           { id: 'sh2', name: 'Go-To Button-Down Shirt', checked: false, date: null },
           { id: 'sh3', name: 'Summer Swim / Lake Tee', checked: false, date: null }
         ],
+        savedFoods: [],
         days: {}
       };
     }
@@ -849,15 +934,16 @@
     let appData = loadData();
     let secrets = loadSecrets();
     let activeTab = 'today';
-    let syncStatus = 'local'; // 'local' | 'synced' | 'syncing' | 'error'
+    let syncStatus = 'local';
     let syncDebounceTimer = null;
 
-    // Runtime-only interactive state (timers, active photo clarifier)
+    // Runtime-only interactive state
     let standupTimer = { running: false, seconds: 3600, interval: null };
     let moveTimer = { running: false, seconds: 1200, interval: null };
     let breathTimer = { running: false, seconds: 60, interval: null };
-    let activeClarifier = null; // { photoUrl, name, items, baseCalories, baseSatFat, protein, note, questions }
+    let activeClarifier = null;
     let photoAnalyzing = false;
+    let mealDraft = null;
 
     function loadData() {
       try {
@@ -870,6 +956,7 @@
             ...parsed,
             targets: { ...def.targets, ...(parsed.targets || {}) },
             alcoholPolicy: { ...def.alcoholPolicy, ...(parsed.alcoholPolicy || {}) },
+            savedFoods: Array.isArray(parsed.savedFoods) ? parsed.savedFoods : [],
             days: parsed.days || {}
           };
         }
@@ -944,15 +1031,24 @@
     // =========================================================================
     function getDayTotals(dateKey) {
       const d = appData.days[dateKey];
-      if (!d) return { calories: 0, satFat: 0, mealsCount: 0, drinksCount: 0 };
-      const mealCal = (d.meals || []).reduce((s, m) => s + Number(m.calories || 0), 0);
-      const drinkCal = (d.drinks || []).reduce((s, dr) => s + Number(dr.calories || 0), 0);
-      const satFat = (d.meals || []).reduce((s, m) => s + Number(m.satFat || 0), 0);
+      if (!d) {
+        return { calories: 0, satFat: 0, totalFat: 0, protein: 0, carbs: 0, fiber: 0, sugar: 0, sodium: 0, mealsCount: 0, drinksCount: 0 };
+      }
+      const meals = d.meals || [];
+      const drinks = d.drinks || [];
+      const mealCal = meals.reduce((s, m) => s + Number(m.calories || 0), 0);
+      const drinkCal = drinks.reduce((s, dr) => s + Number(dr.calories || 0), 0);
       return {
         calories: Math.round(mealCal + drinkCal),
-        satFat: Number(satFat.toFixed(1)),
-        mealsCount: (d.meals || []).length,
-        drinksCount: (d.drinks || []).length
+        satFat: round1(meals.reduce((s, m) => s + Number(m.satFat || 0), 0)),
+        totalFat: round1(meals.reduce((s, m) => s + Number(m.totalFat || 0), 0)),
+        protein: round1(meals.reduce((s, m) => s + Number(m.protein || 0), 0)),
+        carbs: round1(meals.reduce((s, m) => s + Number(m.carbs || 0), 0)),
+        fiber: round1(meals.reduce((s, m) => s + Number(m.fiber || 0), 0)),
+        sugar: round1(meals.reduce((s, m) => s + Number(m.sugar || 0), 0)),
+        sodium: round0(meals.reduce((s, m) => s + Number(m.sodium || 0), 0)),
+        mealsCount: meals.length,
+        drinksCount: drinks.length
       };
     }
 
@@ -967,7 +1063,6 @@
           totalConsumed += t.calories;
           loggedDays++;
         } else {
-          // Unlogged prior days count neutrally at target so the 7-day bank stays realistic
           totalConsumed += dailyTarget;
         }
       }
@@ -1058,7 +1153,6 @@
       const latestW = getLatestWeight();
       const goalW = Number(appData.targets.goalWeight) || 160.0;
 
-      // Dynamic countdown to targetDate (default May 1, 2027)
       const nowMs = new Date(todayKey + 'T00:00:00').getTime();
       const targetMs = new Date((appData.targets.targetDate || '2027-05-01') + 'T00:00:00').getTime();
       const daysLeft = Math.max(0, Math.ceil((targetMs - nowMs) / 86400000));
@@ -1077,7 +1171,6 @@
       const wins = getDailyWinsCount(todayKey);
       const heartDone = isHeartTileDone(day, totals);
 
-      // Pinned 100 mg Sertraline Card
       let sertralineBanner = '';
       if (!day.sertraline.taken) {
         const snoozeText = day.sertraline.snoozedUntil ? `Snoozed until ${day.sertraline.snoozedUntil}` : 'Daily consistency supports steady mood & stress resilience.';
@@ -1114,7 +1207,6 @@
       }
 
       return `
-        <!-- Countdown Banner -->
         <section class="card card-navy" style="padding:14px 16px;">
           <div class="between">
             <div>
@@ -1134,7 +1226,6 @@
 
         ${sertralineBanner}
 
-        <!-- Heart-Healthy Nutrition Card -->
         <section class="card stack">
           <div class="between">
             <div>
@@ -1144,7 +1235,6 @@
             <button class="btn btn-sm btn-soft" onclick="openNextMealResetModal()">Next-Meal Reset</button>
           </div>
 
-          <!-- Daily Calories -->
           <div>
             <div class="between" style="margin-bottom:6px;">
               <span style="font-size:12.5px;font-weight:700;">Daily Calories</span>
@@ -1166,7 +1256,6 @@
             ` : ''}
           </div>
 
-          <!-- 7-Day Rolling Weekly Calorie Bank -->
           <div style="padding:11px 12px;border-radius:14px;background:var(--slate-50);border:1px solid var(--slate-200);" class="between">
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--slate-500);text-transform:uppercase;letter-spacing:0.03em;">7-Day Weekly Calorie Bank</div>
@@ -1180,7 +1269,6 @@
             </div>
           </div>
 
-          <!-- AHA Saturated Fat Gauge -->
           <div>
             <div class="between" style="margin-bottom:6px;">
               <span style="font-size:12.5px;font-weight:700;">Saturated Fat (AHA ≤ ${satLimit}g)</span>
@@ -1194,7 +1282,6 @@
           </div>
         </section>
 
-        <!-- 6 Independent Daily Habit Win Tiles -->
         <section>
           <div class="section-head" style="padding:0 2px;">
             <div class="card-title">6 Independent Daily Wins</div>
@@ -1202,7 +1289,6 @@
           </div>
 
           <div class="habit-grid">
-            <!-- 1. Heart-Healthy Logging -->
             <div class="habit-tile ${heartDone ? 'done' : ''}">
               <div class="habit-top">
                 <div class="habit-name">Heart-Healthy Logging</div>
@@ -1219,7 +1305,6 @@
               </button>
             </div>
 
-            <!-- 2. Water Intake -->
             <div class="habit-tile ${day.water >= appData.targets.waterGlasses ? 'done' : ''}">
               <div class="habit-top">
                 <div class="habit-name">Water Intake</div>
@@ -1237,7 +1322,6 @@
               </div>
             </div>
 
-            <!-- 3. Desk Stand-Ups -->
             <div class="habit-tile ${day.standups >= appData.targets.standupsGoal ? 'done' : ''}">
               <div class="habit-top">
                 <div class="habit-name">Desk Stand-Ups</div>
@@ -1255,7 +1339,6 @@
               <button class="btn btn-sm btn-navy btn-full" onclick="addStandup()">+1 Stand-Up</button>
             </div>
 
-            <!-- 4. 20-Min Daily Movement -->
             <div class="habit-tile ${day.movement.completed ? 'done' : ''}">
               <div class="habit-top">
                 <div class="habit-name">20-Min Movement</div>
@@ -1273,7 +1356,6 @@
               </button>
             </div>
 
-            <!-- 5. 100 mg Sertraline -->
             <div class="habit-tile ${day.sertraline.taken ? 'done' : ''}">
               <div class="habit-top">
                 <div class="habit-name">100 mg Sertraline</div>
@@ -1292,7 +1374,6 @@
               </button>
             </div>
 
-            <!-- 6. Stress Reset -->
             <div class="habit-tile ${day.stress.completed ? 'done' : ''}">
               <div class="habit-top">
                 <div class="habit-name">Stress Reset</div>
@@ -1311,7 +1392,6 @@
           </div>
         </section>
 
-        <!-- Why I'm Doing This Anchor Card -->
         <section class="card card-navy">
           <div class="between" style="margin-bottom:8px;">
             <span style="font-size:11px;font-weight:800;color:var(--emerald-500);text-transform:uppercase;letter-spacing:0.05em;">Why I’m Doing This</span>
@@ -1330,82 +1410,188 @@
     }
 
     // =========================================================================
-    // TAB 2: MEALS & LIVE GEMINI AI PHOTO + PLATE CLARIFIER
+    // TAB 2: MEALS, MULTI-ITEM BUILDER, AI NUTRITION LOOKUP & SAVED FOODS
     // =========================================================================
     function renderMealsTab(todayKey) {
       const day = getDay(todayKey);
       const totals = getDayTotals(todayKey);
       const hasApiKey = Boolean(secrets.geminiApiKey && secrets.geminiApiKey.trim().length > 10);
+      const saved = appData.savedFoods || [];
+
+      // Group today's meals by category
+      const groups = {};
+      MEAL_CATEGORIES.forEach(c => { groups[c] = []; });
+      groups['Other'] = [];
+      (day.meals || []).forEach(m => {
+        const cat = MEAL_CATEGORIES.includes(m.category) ? m.category : 'Other';
+        groups[cat].push(m);
+      });
+      const activeCats = [...MEAL_CATEGORIES, 'Other'].filter(c => groups[c].length > 0);
 
       return `
-        <!-- Capture Section -->
+        <!-- Capture & Build Section -->
         <section class="card stack">
           <div>
-            <div class="card-title">Snap Meal or Nutrition Label</div>
-            <div class="card-sub">Take a photo of food packaging or a plated meal. Gemini Vision estimates calories & saturated fat and asks quick plate-clarification questions.</div>
+            <div class="card-title">Log a Meal</div>
+            <div class="card-sub">Build a meal item-by-item with AI nutrition &amp; Saved Foods, or snap a meal/label photo.</div>
           </div>
 
           <div class="grid-2">
-            <label class="btn btn-primary" style="cursor:pointer;text-align:center;">
-              📷 Snap / Upload
+            <button class="btn btn-primary" onclick="openMealBuilder()">＋ Build Meal</button>
+            <label class="btn btn-navy" style="cursor:pointer;text-align:center;">
+              📷 Snap Photo
               <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleMealPhotoSelect(event)" />
             </label>
-            <button class="btn btn-soft" onclick="openManualMealModal()">＋ Quick Manual Add</button>
+          </div>
+
+          <!-- Quick-Start Category Chips -->
+          <div class="grid-4">
+            ${MEAL_CATEGORIES.map(cat => `
+              <button class="chip" style="text-align:center;padding:6px 4px;font-size:11.5px;" onclick="openMealBuilder(null, '${cat}')">+ ${cat}</button>
+            `).join('')}
           </div>
 
           ${photoAnalyzing ? `
             <div style="padding:12px;border-radius:12px;background:var(--navy-900);color:#fff;font-size:12.5px;font-weight:700;" class="row">
               <span class="spinner"></span>
-              <span>Compressing & analyzing with ${escapeHtml(secrets.geminiModel)}...</span>
+              <span>Compressing &amp; analyzing with ${escapeHtml(secrets.geminiModel)}...</span>
             </div>
           ` : ''}
 
           ${!hasApiKey ? `
             <div style="padding:11px 12px;border-radius:12px;background:var(--ocean-50);border:1px solid rgba(2,132,199,0.22);font-size:12px;color:var(--navy-800);line-height:1.45;">
-              <strong>Live AI Ready:</strong> Add your free Gemini API key in <button style="border:none;background:none;color:var(--ocean-600);font-weight:800;cursor:pointer;text-decoration:underline;padding:0;" onclick="openSettingsModal('gemini')">Settings</button> to scan real photos—or test the 3 interactive demos below right now.
+              <strong>AI Nutrition Ready:</strong> Add your Gemini API key in <button style="border:none;background:none;color:var(--ocean-600);font-weight:800;cursor:pointer;text-decoration:underline;padding:0;" onclick="openSettingsModal('gemini')">Settings</button> to auto-calculate item nutrition and scan meal photos.
             </div>
           ` : ''}
-
-          <div>
-            <div style="font-size:11px;font-weight:800;color:var(--slate-400);text-transform:uppercase;margin-bottom:6px;">Interactive Plate Clarifier Demos</div>
-            <div class="grid-3">
-              <button class="chip" style="text-align:center;" onclick="loadDemoClarifier('label')">🏷️ Label & Bagel</button>
-              <button class="chip" style="text-align:center;" onclick="loadDemoClarifier('chicken')">🍗 Chicken & Rice</button>
-              <button class="chip" style="text-align:center;" onclick="loadDemoClarifier('buffalo')">🥗 Buffalo Salad</button>
-            </div>
-          </div>
         </section>
 
-        <!-- Active Plate Clarification Loop -->
+        <!-- Active Plate Clarification Loop (Photo Scan) -->
         ${activeClarifier ? renderClarifierCard() : ''}
 
-        <!-- Today's Logged Meals -->
-        <section class="card">
-          <div class="between" style="margin-bottom:10px;">
+        <!-- Daily Nutrition Breakdown -->
+        <section class="card stack-sm">
+          <div class="between">
+            <div class="card-title">Today’s Nutrition Totals</div>
+            <span class="badge ${totals.satFat > appData.targets.satFatLimit ? 'badge-amber' : 'badge-emerald'}">
+              ${totals.calories} kcal · ${totals.satFat}g sat fat
+            </span>
+          </div>
+          <div class="macro-strip">
+            <div class="macro-box">
+              <div class="m-val">${totals.protein}g</div>
+              <div class="m-lbl">Protein</div>
+            </div>
+            <div class="macro-box">
+              <div class="m-val">${totals.carbs}g</div>
+              <div class="m-lbl">Carbs</div>
+            </div>
+            <div class="macro-box">
+              <div class="m-val">${totals.totalFat}g</div>
+              <div class="m-lbl">Total Fat</div>
+            </div>
+            <div class="macro-box">
+              <div class="m-val">${totals.fiber}g</div>
+              <div class="m-lbl">Fiber</div>
+            </div>
+          </div>
+          ${totals.sodium > 0 || totals.sugar > 0 ? `
+            <div class="between" style="font-size:11px;color:var(--slate-500);padding:0 2px;">
+              <span>Sugar: <strong>${totals.sugar}g</strong></span>
+              <span>Sodium: <strong>${totals.sodium.toLocaleString()} mg</strong></span>
+            </div>
+          ` : ''}
+        </section>
+
+        <!-- Today's Logged Meals (Grouped by Category) -->
+        <section class="card stack">
+          <div class="between">
             <div class="card-title">Today’s Logged Meals</div>
-            <span class="badge badge-slate">${totals.calories} kcal · ${totals.satFat}g sat fat</span>
+            <span class="muted">${day.meals.length} meal${day.meals.length === 1 ? '' : 's'}</span>
           </div>
 
           ${day.meals.length === 0 ? `
-            <div style="text-align:center;padding:22px 10px;color:var(--slate-400);font-size:13px;">
-              No meals logged yet today. Snap a photo or use Quick Manual Add above.
+            <div style="text-align:center;padding:18px 10px;color:var(--slate-400);font-size:13px;">
+              No meals logged yet today. Tap <strong>＋ Build Meal</strong> above to pick a category, time, and food items.
             </div>
           ` : `
-            <div class="stack-sm">
-              ${day.meals.map(m => `
-                <div style="padding:10px 0;border-bottom:1px solid var(--slate-100);" class="between">
-                  <div style="min-width:0;">
-                    <div style="font-size:13.5px;font-weight:700;color:var(--navy-900);">${escapeHtml(m.name)}</div>
-                    <div style="font-size:11.5px;color:var(--slate-500);margin-top:2px;">
-                      ${escapeHtml(m.time || '')} ·
-                      <span style="font-weight:700;color:${m.satFat > 5 ? 'var(--amber-600)' : 'var(--emerald-600)'};">${m.satFat}g sat fat</span>
-                      ${m.protein ? ` · ${m.protein}g protein` : ''}
+            <div class="stack">
+              ${activeCats.map(cat => {
+                const catMeals = groups[cat];
+                const catCals = catMeals.reduce((s, m) => s + Number(m.calories || 0), 0);
+                return `
+                  <div class="stack-sm">
+                    <div class="between" style="padding:2px 0;border-bottom:1px solid var(--slate-200);">
+                      <span style="font-size:11.5px;font-weight:800;color:var(--ocean-600);text-transform:uppercase;letter-spacing:0.04em;">${escapeHtml(cat)}</span>
+                      <span style="font-size:11.5px;font-weight:700;color:var(--slate-500);">${catCals} kcal</span>
+                    </div>
+                    ${catMeals.map(m => `
+                      <div style="padding:10px 11px;border-radius:12px;background:var(--slate-50);border:1px solid var(--slate-200);">
+                        <div class="between" style="align-items:flex-start;">
+                          <div style="min-width:0;flex:1;">
+                            <div style="font-size:13.5px;font-weight:800;color:var(--navy-900);line-height:1.3;">${escapeHtml(m.name)}</div>
+                            <div style="font-size:11px;color:var(--slate-500);margin-top:2px;">
+                              ${escapeHtml(m.time || formatTime12(m.time24))} ·
+                              <strong style="color:${m.satFat > 5 ? 'var(--amber-600)' : 'var(--emerald-600)'};">${m.satFat}g sat fat</strong>
+                              ${m.protein ? ` · ${m.protein}g P` : ''}
+                              ${m.carbs ? ` · ${m.carbs}g C` : ''}
+                              ${m.fiber ? ` · ${m.fiber}g Fib` : ''}
+                              ${m.sodium ? ` · ${m.sodium}mg Na` : ''}
+                            </div>
+                          </div>
+                          <div class="row" style="flex-shrink:0;gap:5px;">
+                            <span style="font-size:13px;font-weight:800;">${m.calories}</span>
+                            <button class="btn btn-xs btn-soft" onclick="openMealBuilder('${m.id}')" title="Edit Meal">✎</button>
+                            <button class="btn btn-xs btn-soft" style="color:var(--amber-600);" onclick="deleteMeal('${m.id}')" title="Delete Meal">✕</button>
+                          </div>
+                        </div>
+                        ${Array.isArray(m.items) && m.items.length > 0 ? `
+                          <div style="margin-top:7px;padding-top:7px;border-top:1px dashed var(--slate-200);display:flex;flex-direction:column;gap:4px;">
+                            ${m.items.map(it => `
+                              <div class="between" style="font-size:11.5px;color:var(--slate-600);">
+                                <span>• <strong>${escapeHtml(it.name)}</strong>${it.portion ? ` <span class="muted">(${escapeHtml(it.portion)})</span>` : ''}</span>
+                                <span style="font-weight:700;flex-shrink:0;">${it.calories} kcal · ${it.satFat}g SF</span>
+                              </div>
+                            `).join('')}
+                          </div>
+                        ` : ''}
+                      </div>
+                    `).join('')}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </section>
+
+        <!-- Saved Foods Quick-Recall Library -->
+        <section class="card stack-sm">
+          <div class="between">
+            <div>
+              <div class="card-title">★ Saved Foods (Quick Recall)</div>
+              <div class="card-sub">Star any item in Build Meal to save it here &amp; sync across devices.</div>
+            </div>
+            <span class="badge badge-slate">${saved.length}</span>
+          </div>
+
+          ${saved.length === 0 ? `
+            <div style="font-size:12px;color:var(--slate-400);padding:8px 0;">
+              No saved items yet. When you calculate an item in <strong>＋ Build Meal</strong>, tap its <strong>☆ Save</strong> button so you can recall it in one tap next time.
+            </div>
+          ` : `
+            <div class="stack-sm" style="max-height:220px;overflow-y:auto;">
+              ${saved.map(sf => `
+                <div class="saved-row">
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--navy-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                      ${escapeHtml(sf.name)} <span style="font-weight:600;color:var(--slate-500);">(${escapeHtml(sf.portion || '1 serving')})</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--slate-500);">
+                      ${sf.calories} kcal · ${sf.satFat}g SF · ${sf.protein}g P · ${sf.carbs}g C
                     </div>
                   </div>
-                  <div class="row" style="flex-shrink:0;">
-                    <span style="font-size:13.5px;font-weight:800;">${m.calories} kcal</span>
-                    <button class="btn btn-sm btn-soft" style="padding:5px 8px;" onclick="openManualMealModal('${m.id}')" title="Edit">✎</button>
-                    <button class="btn btn-sm btn-soft" style="padding:5px 8px;color:var(--amber-600);" onclick="deleteMeal('${m.id}')" title="Delete">✕</button>
+                  <div class="row" style="flex-shrink:0;gap:5px;">
+                    <button class="btn btn-xs btn-primary" onclick="startMealWithSavedFood('${sf.id}')">+ Log</button>
+                    <button class="btn btn-xs btn-soft" style="color:var(--amber-600);" onclick="deleteSavedFood('${sf.id}')" title="Remove Saved Item">✕</button>
                   </div>
                 </div>
               `).join('')}
@@ -1415,6 +1601,643 @@
       `;
     }
 
+    // =========================================================================
+    // MULTI-ITEM MEAL BUILDER MODAL & AI NUTRITION LOOKUP
+    // =========================================================================
+    function computeItemsTotals(items) {
+      return {
+        calories: round0(items.reduce((s, it) => s + Number(it.calories || 0), 0)),
+        satFat: round1(items.reduce((s, it) => s + Number(it.satFat || 0), 0)),
+        totalFat: round1(items.reduce((s, it) => s + Number(it.totalFat || 0), 0)),
+        protein: round1(items.reduce((s, it) => s + Number(it.protein || 0), 0)),
+        carbs: round1(items.reduce((s, it) => s + Number(it.carbs || 0), 0)),
+        fiber: round1(items.reduce((s, it) => s + Number(it.fiber || 0), 0)),
+        sugar: round1(items.reduce((s, it) => s + Number(it.sugar || 0), 0)),
+        sodium: round0(items.reduce((s, it) => s + Number(it.sodium || 0), 0))
+      };
+    }
+
+    function isItemSaved(item) {
+      const n = String(item.name || '').trim().toLowerCase();
+      const p = String(item.portion || '').trim().toLowerCase();
+      return (appData.savedFoods || []).some(sf =>
+        String(sf.name || '').trim().toLowerCase() === n &&
+        String(sf.portion || '').trim().toLowerCase() === p
+      );
+    }
+
+    function openMealBuilder(editId = null, presetCategory = null, preloadSavedId = null) {
+      const d = getDay();
+      const existing = editId ? d.meals.find(m => m.id === editId) : null;
+
+      if (existing) {
+        const clonedItems = Array.isArray(existing.items) && existing.items.length > 0
+          ? JSON.parse(JSON.stringify(existing.items))
+          : [{
+              id: 'it_' + Date.now(),
+              name: existing.name || 'Meal',
+              portion: '1 serving',
+              calories: Number(existing.calories || 0),
+              satFat: Number(existing.satFat || 0),
+              totalFat: Number(existing.totalFat || 0),
+              protein: Number(existing.protein || 0),
+              carbs: Number(existing.carbs || 0),
+              fiber: Number(existing.fiber || 0),
+              sugar: Number(existing.sugar || 0),
+              sodium: Number(existing.sodium || 0)
+            }];
+
+        mealDraft = {
+          editId: existing.id,
+          category: MEAL_CATEGORIES.includes(existing.category) ? existing.category : getDefaultMealCategory(),
+          time24: existing.time24 || getTime24Now(),
+          items: clonedItems,
+          lookingUp: false,
+          manualMode: false,
+          editingItemIdx: null,
+          savedSearch: '',
+          foodInput: '',
+          portionInput: ''
+        };
+      } else {
+        mealDraft = {
+          editId: null,
+          category: presetCategory || getDefaultMealCategory(),
+          time24: getTime24Now(),
+          items: [],
+          lookingUp: false,
+          manualMode: false,
+          editingItemIdx: null,
+          savedSearch: '',
+          foodInput: '',
+          portionInput: ''
+        };
+        if (preloadSavedId) {
+          const sf = (appData.savedFoods || []).find(x => x.id === preloadSavedId);
+          if (sf) {
+            mealDraft.items.push({ ...sf, id: 'it_' + Date.now() });
+          }
+        }
+      }
+
+      renderMealBuilderModal();
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function startMealWithSavedFood(savedId) {
+      openMealBuilder(null, null, savedId);
+    }
+
+    function renderMealBuilderModal() {
+      if (!mealDraft) return;
+      const totals = computeItemsTotals(mealDraft.items);
+      const saved = appData.savedFoods || [];
+      const q = (mealDraft.savedSearch || '').trim().toLowerCase();
+      const filteredSaved = q
+        ? saved.filter(sf => (sf.name + ' ' + (sf.portion || '')).toLowerCase().includes(q))
+        : saved;
+
+      const html = `
+        <div class="stack">
+          <div class="between">
+            <div>
+              <div class="card-title" style="font-size:17px;">${mealDraft.editId ? 'Edit Meal' : 'Build Meal'}</div>
+              <div class="card-sub">Pick category &amp; time, then add items by portion size.</div>
+            </div>
+            <button class="btn btn-sm btn-soft" onclick="closeModal()">✕</button>
+          </div>
+
+          <!-- Step 1: Category & Time -->
+          <div class="stack-sm">
+            <label class="label" style="margin-bottom:2px;">1. Meal Category</label>
+            <div class="grid-4">
+              ${MEAL_CATEGORIES.map(cat => `
+                <button class="chip ${mealDraft.category === cat ? 'active' : ''}" style="text-align:center;padding:7px 4px;font-size:12px;" onclick="setDraftCategory('${cat}')">${cat}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="between" style="background:var(--slate-50);padding:8px 11px;border-radius:12px;border:1px solid var(--slate-200);">
+            <label for="mb-time" style="font-size:12.5px;font-weight:700;color:var(--slate-600);">2. Time Eaten</label>
+            <input id="mb-time" type="time" class="input input-sm" style="width:auto;min-width:130px;background:#fff;" value="${escapeHtml(mealDraft.time24)}" onchange="mealDraft.time24=this.value" />
+          </div>
+
+          <!-- Step 3: Add Item & Portion Size -->
+          <div class="card" style="padding:12px;background:var(--slate-50);">
+            <div class="between" style="margin-bottom:8px;">
+              <span style="font-size:12.5px;font-weight:800;color:var(--navy-900);">3. Add Food Item &amp; Portion</span>
+              <button class="btn btn-xs btn-soft" onclick="toggleDraftManualMode()">
+                ${mealDraft.manualMode ? '✨ Use AI Lookup' : 'Enter Manually'}
+              </button>
+            </div>
+
+            <div class="stack-sm">
+              <input id="mb-food-input" type="text" class="input input-sm" placeholder="Food item (e.g., grilled chicken breast, brown rice)" value="${escapeHtml(mealDraft.foodInput)}" oninput="mealDraft.foodInput=this.value" />
+              <input id="mb-portion-input" type="text" class="input input-sm" placeholder="Portion size (e.g., 8 oz, 1 cup, 2 tbsp)" value="${escapeHtml(mealDraft.portionInput)}" oninput="mealDraft.portionInput=this.value" />
+
+              <!-- Quick Portion Helper Chips -->
+              <div class="pill-row" style="gap:5px;">
+                ${QUICK_PORTIONS.map(p => `
+                  <button type="button" class="chip" style="padding:4px 8px;font-size:11px;background:#fff;" onclick="applyQuickPortion('${p}')">${p}</button>
+                `).join('')}
+              </div>
+
+              ${mealDraft.manualMode ? `
+                <div class="grid-3" style="margin-top:4px;">
+                  <div>
+                    <label class="label" style="font-size:10.5px;">Calories</label>
+                    <input id="mb-m-cal" type="number" class="input input-sm" placeholder="300" />
+                  </div>
+                  <div>
+                    <label class="label" style="font-size:10.5px;">Sat Fat (g)</label>
+                    <input id="mb-m-sf" type="number" step="0.1" class="input input-sm" placeholder="2.0" />
+                  </div>
+                  <div>
+                    <label class="label" style="font-size:10.5px;">Protein (g)</label>
+                    <input id="mb-m-pro" type="number" step="0.5" class="input input-sm" placeholder="35" />
+                  </div>
+                  <div>
+                    <label class="label" style="font-size:10.5px;">Carbs (g)</label>
+                    <input id="mb-m-carb" type="number" step="0.5" class="input input-sm" placeholder="25" />
+                  </div>
+                  <div>
+                    <label class="label" style="font-size:10.5px;">Total Fat (g)</label>
+                    <input id="mb-m-fat" type="number" step="0.1" class="input input-sm" placeholder="6.0" />
+                  </div>
+                  <div>
+                    <label class="label" style="font-size:10.5px;">Fiber (g)</label>
+                    <input id="mb-m-fib" type="number" step="0.5" class="input input-sm" placeholder="4" />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label class="label" style="font-size:10.5px;">Sugar (g)</label>
+                    <input id="mb-m-sug" type="number" step="0.5" class="input input-sm" placeholder="2" />
+                  </div>
+                  <div>
+                    <label class="label" style="font-size:10.5px;">Sodium (mg)</label>
+                    <input id="mb-m-na" type="number" class="input input-sm" placeholder="250" />
+                  </div>
+                </div>
+                <button class="btn btn-navy btn-sm btn-full" onclick="addManualDraftItem()">+ Add Item to Meal</button>
+              ` : `
+                <button class="btn btn-primary btn-sm btn-full" onclick="lookupAndAddMealItem()" ${mealDraft.lookingUp ? 'disabled' : ''}>
+                  ${mealDraft.lookingUp ? '<span class="spinner"></span> Calculating nutrition...' : '✨ Calculate Nutrition & Add Item'}
+                </button>
+              `}
+            </div>
+          </div>
+
+          <!-- Quick Recall Saved Foods inside Builder -->
+          ${saved.length > 0 ? `
+            <div class="stack-sm">
+              <div class="between">
+                <span style="font-size:12px;font-weight:800;color:var(--slate-600);">★ Quick Recall Saved Items</span>
+                ${saved.length > 3 ? `<input type="text" class="input input-sm" style="width:140px;padding:4px 8px;font-size:11.5px;" placeholder="Filter saved..." value="${escapeHtml(mealDraft.savedSearch)}" oninput="updateSavedFilter(this.value)" />` : ''}
+              </div>
+              <div class="stack-sm" style="max-height:145px;overflow-y:auto;">
+                ${filteredSaved.map(sf => `
+                  <div class="saved-row" style="padding:7px 9px;">
+                    <div style="min-width:0;flex:1;">
+                      <div style="font-size:12px;font-weight:800;color:var(--navy-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                        ${escapeHtml(sf.name)} <span style="font-weight:600;color:var(--slate-500);">(${escapeHtml(sf.portion || '1 srv')})</span>
+                      </div>
+                      <div style="font-size:10.5px;color:var(--slate-500);">${sf.calories} kcal · ${sf.satFat}g SF · ${sf.protein}g P</div>
+                    </div>
+                    <div class="row" style="gap:4px;flex-shrink:0;">
+                      <button class="btn btn-xs btn-soft" onclick="addSavedFoodToDraft('${sf.id}', 0.5)" title="Add half portion">½×</button>
+                      <button class="btn btn-xs btn-primary" onclick="addSavedFoodToDraft('${sf.id}', 1)" title="Add full portion">+ Add</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Items Currently in This Meal -->
+          <div class="stack-sm">
+            <div class="between">
+              <span style="font-size:12.5px;font-weight:800;color:var(--navy-900);">Items in This ${escapeHtml(mealDraft.category)} (${mealDraft.items.length})</span>
+              ${mealDraft.items.length > 0 ? `<span class="badge badge-ocean">${totals.calories} kcal · ${totals.satFat}g SF</span>` : ''}
+            </div>
+
+            ${mealDraft.items.length === 0 ? `
+              <div style="text-align:center;padding:12px;border-radius:12px;border:1px dashed var(--slate-300);color:var(--slate-400);font-size:12px;">
+                Add your first item above (example: <strong>chicken breast</strong>, <strong>8 oz</strong>).
+              </div>
+            ` : `
+              <div class="stack-sm">
+                ${mealDraft.items.map((it, idx) => {
+                  const savedAlready = isItemSaved(it);
+                  const isEditing = mealDraft.editingItemIdx === idx;
+                  return `
+                    <div class="meal-item-card">
+                      <div class="between" style="align-items:flex-start;">
+                        <div style="min-width:0;flex:1;">
+                          <div style="font-size:13px;font-weight:800;color:var(--navy-900);">
+                            ${escapeHtml(it.name)} <span style="font-weight:600;color:var(--slate-500);">· ${escapeHtml(it.portion || '1 serving')}</span>
+                          </div>
+                          <div style="font-size:11px;color:var(--slate-600);margin-top:2px;">
+                            <strong>${it.calories} kcal</strong> ·
+                            <span style="font-weight:700;color:${it.satFat > 4 ? 'var(--amber-600)' : 'var(--emerald-600)'};">${it.satFat}g sat fat</span> ·
+                            ${it.protein}g P · ${it.carbs}g C · ${it.totalFat}g F
+                          </div>
+                          <div style="font-size:10.5px;color:var(--slate-400);margin-top:1px;">
+                            Fiber: ${it.fiber}g · Sugar: ${it.sugar}g · Sodium: ${it.sodium}mg
+                          </div>
+                        </div>
+                        <div class="row" style="gap:4px;flex-shrink:0;">
+                          <button class="star-btn ${savedAlready ? 'saved' : ''}" onclick="toggleSaveDraftItem(${idx})" title="Save for quick recall">
+                            ${savedAlready ? '★ Saved' : '☆ Save'}
+                          </button>
+                          <button class="btn btn-xs btn-soft" onclick="toggleEditDraftItem(${idx})" title="Edit nutrition">✎</button>
+                          <button class="btn btn-xs btn-soft" style="color:var(--amber-600);" onclick="removeDraftItem(${idx})" title="Remove item">✕</button>
+                        </div>
+                      </div>
+
+                      ${isEditing ? `
+                        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--slate-200);" class="stack-sm">
+                          <div class="grid-2">
+                            <div>
+                              <label class="label" style="font-size:10px;">Item Name</label>
+                              <input id="ed-name" type="text" class="input input-sm" value="${escapeHtml(it.name)}" />
+                            </div>
+                            <div>
+                              <label class="label" style="font-size:10px;">Portion</label>
+                              <input id="ed-portion" type="text" class="input input-sm" value="${escapeHtml(it.portion || '')}" />
+                            </div>
+                          </div>
+                          <div class="grid-4">
+                            <div>
+                              <label class="label" style="font-size:10px;">kcal</label>
+                              <input id="ed-cal" type="number" class="input input-sm" value="${it.calories}" />
+                            </div>
+                            <div>
+                              <label class="label" style="font-size:10px;">Sat Fat</label>
+                              <input id="ed-sf" type="number" step="0.1" class="input input-sm" value="${it.satFat}" />
+                            </div>
+                            <div>
+                              <label class="label" style="font-size:10px;">Protein</label>
+                              <input id="ed-pro" type="number" step="0.1" class="input input-sm" value="${it.protein}" />
+                            </div>
+                            <div>
+                              <label class="label" style="font-size:10px;">Carbs</label>
+                              <input id="ed-carb" type="number" step="0.1" class="input input-sm" value="${it.carbs}" />
+                            </div>
+                          </div>
+                          <div class="grid-4">
+                            <div>
+                              <label class="label" style="font-size:10px;">Tot Fat</label>
+                              <input id="ed-fat" type="number" step="0.1" class="input input-sm" value="${it.totalFat}" />
+                            </div>
+                            <div>
+                              <label class="label" style="font-size:10px;">Fiber</label>
+                              <input id="ed-fib" type="number" step="0.1" class="input input-sm" value="${it.fiber}" />
+                            </div>
+                            <div>
+                              <label class="label" style="font-size:10px;">Sugar</label>
+                              <input id="ed-sug" type="number" step="0.1" class="input input-sm" value="${it.sugar}" />
+                            </div>
+                            <div>
+                              <label class="label" style="font-size:10px;">Sodium</label>
+                              <input id="ed-na" type="number" class="input input-sm" value="${it.sodium}" />
+                            </div>
+                          </div>
+                          <button class="btn btn-xs btn-navy btn-full" onclick="applyEditDraftItem(${idx})">Apply Changes</button>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+
+          <!-- Live Meal Totals Summary -->
+          ${mealDraft.items.length > 0 ? `
+            <div class="card card-navy" style="padding:12px;">
+              <div class="between" style="margin-bottom:6px;">
+                <span style="font-size:11px;font-weight:700;color:var(--ocean-400);text-transform:uppercase;">${escapeHtml(mealDraft.category)} Totals · ${escapeHtml(formatTime12(mealDraft.time24))}</span>
+                <span style="font-size:15px;font-weight:800;">${totals.calories} kcal</span>
+              </div>
+              <div class="between" style="font-size:11.5px;color:var(--slate-200);">
+                <span>Sat Fat: <strong style="color:${totals.satFat > 5 ? 'var(--amber-500)' : 'var(--emerald-500)'};">${totals.satFat}g</strong></span>
+                <span>Pro: <strong>${totals.protein}g</strong></span>
+                <span>Carb: <strong>${totals.carbs}g</strong></span>
+                <span>Fat: <strong>${totals.totalFat}g</strong></span>
+              </div>
+              <div class="between" style="font-size:11px;color:var(--slate-400);margin-top:4px;">
+                <span>Fiber: ${totals.fiber}g</span>
+                <span>Sugar: ${totals.sugar}g</span>
+                <span>Sodium: ${totals.sodium} mg</span>
+              </div>
+            </div>
+          ` : ''}
+
+          <button class="btn btn-emerald btn-full" style="padding:13px;" onclick="saveMealDraft()" ${mealDraft.items.length === 0 ? 'disabled' : ''}>
+            ${mealDraft.editId ? 'Update Meal' : `Log ${escapeHtml(mealDraft.category)}`} (${totals.calories} kcal · ${totals.satFat}g sat fat)
+          </button>
+        </div>
+      `;
+
+      document.getElementById('modal-sheet').innerHTML = html;
+    }
+
+    function setDraftCategory(cat) {
+      if (!mealDraft) return;
+      mealDraft.category = cat;
+      renderMealBuilderModal();
+    }
+
+    function applyQuickPortion(val) {
+      if (!mealDraft) return;
+      mealDraft.portionInput = val;
+      const el = document.getElementById('mb-portion-input');
+      if (el) el.value = val;
+    }
+
+    function toggleDraftManualMode() {
+      if (!mealDraft) return;
+      mealDraft.manualMode = !mealDraft.manualMode;
+      renderMealBuilderModal();
+    }
+
+    function updateSavedFilter(val) {
+      if (!mealDraft) return;
+      mealDraft.savedSearch = val;
+      renderMealBuilderModal();
+      const inp = document.querySelector('#modal-sheet input[placeholder="Filter saved..."]');
+      if (inp) {
+        inp.focus();
+        inp.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    async function lookupAndAddMealItem() {
+      if (!mealDraft) return;
+      const foodName = (mealDraft.foodInput || '').trim();
+      const portion = (mealDraft.portionInput || '').trim() || '1 serving';
+
+      if (!foodName) {
+        showToast('Enter a food item first (e.g., chicken breast).', 'amber');
+        return;
+      }
+
+      if (!secrets.geminiApiKey || secrets.geminiApiKey.trim().length < 10) {
+        showToast('Add your Gemini API key in Settings for AI lookup, or use Enter Manually.', 'amber');
+        mealDraft.manualMode = true;
+        renderMealBuilderModal();
+        return;
+      }
+
+      mealDraft.lookingUp = true;
+      renderMealBuilderModal();
+
+      try {
+        const model = secrets.geminiModel || 'gemini-3.8-flash';
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
+        const prompt = `Estimate accurate USDA-style nutrition facts for this single food item and portion size:
+Food: ${foodName}
+Portion: ${portion}
+Return realistic numbers for the exact portion specified (assume cooked edible weight for meats/grains unless raw is stated).
+Use grams for satFat, totalFat, protein, carbs, fiber, sugar; kcal for calories; mg for sodium.`;
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': secrets.geminiApiKey.trim()
+          },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  name: { type: 'STRING' },
+                  portion: { type: 'STRING' },
+                  calories: { type: 'NUMBER' },
+                  satFat: { type: 'NUMBER' },
+                  totalFat: { type: 'NUMBER' },
+                  protein: { type: 'NUMBER' },
+                  carbs: { type: 'NUMBER' },
+                  fiber: { type: 'NUMBER' },
+                  sugar: { type: 'NUMBER' },
+                  sodium: { type: 'NUMBER' }
+                },
+                required: ['name', 'portion', 'calories', 'satFat', 'totalFat', 'protein', 'carbs', 'fiber', 'sugar', 'sodium']
+              }
+            }
+          })
+        });
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          const detail = errData?.error?.message ? ` — ${errData.error.message}` : '';
+          throw new Error(`HTTP ${res.status}${detail}`);
+        }
+
+        const json = await res.json();
+        const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('Empty response from Gemini');
+
+        const parsed = JSON.parse(rawText);
+        mealDraft.items.push({
+          id: 'it_' + Date.now(),
+          name: parsed.name || foodName,
+          portion: parsed.portion || portion,
+          calories: round0(parsed.calories),
+          satFat: round1(parsed.satFat),
+          totalFat: round1(parsed.totalFat),
+          protein: round1(parsed.protein),
+          carbs: round1(parsed.carbs),
+          fiber: round1(parsed.fiber),
+          sugar: round1(parsed.sugar),
+          sodium: round0(parsed.sodium)
+        });
+
+        mealDraft.foodInput = '';
+        mealDraft.portionInput = '';
+        mealDraft.lookingUp = false;
+        renderMealBuilderModal();
+        showToast(`Added ${parsed.name || foodName} (${round0(parsed.calories)} kcal).`);
+      } catch (err) {
+        mealDraft.lookingUp = false;
+        renderMealBuilderModal();
+        showToast(`AI lookup failed: ${err.message}`, 'amber');
+      }
+    }
+
+    function addManualDraftItem() {
+      if (!mealDraft) return;
+      const name = (mealDraft.foodInput || '').trim();
+      const portion = (mealDraft.portionInput || '').trim() || '1 serving';
+      const calories = parseFloat(document.getElementById('mb-m-cal')?.value);
+      if (!name || isNaN(calories)) {
+        showToast('Enter at least an item name and calories.', 'amber');
+        return;
+      }
+      mealDraft.items.push({
+        id: 'it_' + Date.now(),
+        name,
+        portion,
+        calories: round0(calories),
+        satFat: round1(document.getElementById('mb-m-sf')?.value),
+        protein: round1(document.getElementById('mb-m-pro')?.value),
+        carbs: round1(document.getElementById('mb-m-carb')?.value),
+        totalFat: round1(document.getElementById('mb-m-fat')?.value),
+        fiber: round1(document.getElementById('mb-m-fib')?.value),
+        sugar: round1(document.getElementById('mb-m-sug')?.value),
+        sodium: round0(document.getElementById('mb-m-na')?.value)
+      });
+      mealDraft.foodInput = '';
+      mealDraft.portionInput = '';
+      renderMealBuilderModal();
+      showToast(`Added ${name} (${round0(calories)} kcal).`);
+    }
+
+    function addSavedFoodToDraft(savedId, mult = 1) {
+      if (!mealDraft) return;
+      const sf = (appData.savedFoods || []).find(x => x.id === savedId);
+      if (!sf) return;
+      const portionLabel = mult === 1 ? (sf.portion || '1 serving') : `${sf.portion || '1 serving'} (${mult}×)`;
+      mealDraft.items.push({
+        id: 'it_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        name: sf.name,
+        portion: portionLabel,
+        calories: round0(sf.calories * mult),
+        satFat: round1(sf.satFat * mult),
+        totalFat: round1((sf.totalFat || 0) * mult),
+        protein: round1((sf.protein || 0) * mult),
+        carbs: round1((sf.carbs || 0) * mult),
+        fiber: round1((sf.fiber || 0) * mult),
+        sugar: round1((sf.sugar || 0) * mult),
+        sodium: round0((sf.sodium || 0) * mult)
+      });
+      renderMealBuilderModal();
+      showToast(`Added ${sf.name} (${round0(sf.calories * mult)} kcal).`, 'ocean');
+    }
+
+    function toggleSaveDraftItem(idx) {
+      if (!mealDraft || !mealDraft.items[idx]) return;
+      const it = mealDraft.items[idx];
+      if (!Array.isArray(appData.savedFoods)) appData.savedFoods = [];
+      const n = String(it.name || '').trim().toLowerCase();
+      const p = String(it.portion || '').trim().toLowerCase();
+      const existingIdx = appData.savedFoods.findIndex(sf =>
+        String(sf.name || '').trim().toLowerCase() === n &&
+        String(sf.portion || '').trim().toLowerCase() === p
+      );
+
+      if (existingIdx >= 0) {
+        appData.savedFoods.splice(existingIdx, 1);
+        persistData();
+        renderMealBuilderModal();
+        showToast(`Removed "${it.name}" from Saved Foods.`, 'navy');
+      } else {
+        appData.savedFoods.unshift({
+          id: 'sf_' + Date.now(),
+          name: it.name,
+          portion: it.portion || '1 serving',
+          calories: round0(it.calories),
+          satFat: round1(it.satFat),
+          totalFat: round1(it.totalFat),
+          protein: round1(it.protein),
+          carbs: round1(it.carbs),
+          fiber: round1(it.fiber),
+          sugar: round1(it.sugar),
+          sodium: round0(it.sodium)
+        });
+        persistData();
+        renderMealBuilderModal();
+        showToast(`Saved "${it.name}" for quick recall!`);
+      }
+    }
+
+    function deleteSavedFood(id) {
+      appData.savedFoods = (appData.savedFoods || []).filter(sf => sf.id !== id);
+      persistData();
+      render();
+      showToast('Removed saved item.', 'navy');
+    }
+
+    function toggleEditDraftItem(idx) {
+      if (!mealDraft) return;
+      mealDraft.editingItemIdx = mealDraft.editingItemIdx === idx ? null : idx;
+      renderMealBuilderModal();
+    }
+
+    function applyEditDraftItem(idx) {
+      if (!mealDraft || !mealDraft.items[idx]) return;
+      const it = mealDraft.items[idx];
+      it.name = document.getElementById('ed-name')?.value.trim() || it.name;
+      it.portion = document.getElementById('ed-portion')?.value.trim() || it.portion;
+      it.calories = round0(document.getElementById('ed-cal')?.value);
+      it.satFat = round1(document.getElementById('ed-sf')?.value);
+      it.protein = round1(document.getElementById('ed-pro')?.value);
+      it.carbs = round1(document.getElementById('ed-carb')?.value);
+      it.totalFat = round1(document.getElementById('ed-fat')?.value);
+      it.fiber = round1(document.getElementById('ed-fib')?.value);
+      it.sugar = round1(document.getElementById('ed-sug')?.value);
+      it.sodium = round0(document.getElementById('ed-na')?.value);
+      mealDraft.editingItemIdx = null;
+      renderMealBuilderModal();
+    }
+
+    function removeDraftItem(idx) {
+      if (!mealDraft) return;
+      mealDraft.items.splice(idx, 1);
+      if (mealDraft.editingItemIdx === idx) mealDraft.editingItemIdx = null;
+      renderMealBuilderModal();
+    }
+
+    function saveMealDraft() {
+      if (!mealDraft || mealDraft.items.length === 0) return;
+      const totals = computeItemsTotals(mealDraft.items);
+      const itemNames = mealDraft.items.map(it => it.name);
+      const summaryName = itemNames.length <= 3
+        ? itemNames.join(', ')
+        : `${itemNames.slice(0, 2).join(', ')} + ${itemNames.length - 2} more`;
+
+      const mealObj = {
+        id: mealDraft.editId || ('m_' + Date.now()),
+        category: mealDraft.category,
+        time24: mealDraft.time24,
+        time: formatTime12(mealDraft.time24),
+        name: summaryName,
+        items: JSON.parse(JSON.stringify(mealDraft.items)),
+        ...totals
+      };
+
+      const d = getDay();
+      if (mealDraft.editId) {
+        const idx = d.meals.findIndex(m => m.id === mealDraft.editId);
+        if (idx >= 0) d.meals[idx] = mealObj;
+        else d.meals.push(mealObj);
+      } else {
+        d.meals.push(mealObj);
+      }
+
+      const label = mealDraft.category;
+      mealDraft = null;
+      persistData();
+      closeModal();
+      render();
+      showToast(`Logged ${label}: ${totals.calories} kcal (${totals.satFat}g sat fat).`);
+    }
+
+    function deleteMeal(id) {
+      const d = getDay();
+      d.meals = d.meals.filter(m => m.id !== id);
+      persistData();
+      render();
+    }
+
+    // =========================================================================
+    // PHOTO SCANNER & PLATE CLARIFICATION LOOP
+    // =========================================================================
     function computeClarifiedNumbers(c) {
       let cal = Number(c.baseCalories || 0);
       let sat = Number(c.baseSatFat || 0);
@@ -1434,6 +2257,9 @@
     function renderClarifierCard() {
       const c = activeClarifier;
       const live = computeClarifiedNumbers(c);
+      if (!c.category) c.category = getDefaultMealCategory();
+      if (!c.time24) c.time24 = getTime24Now();
+
       return `
         <section class="card card-navy stack">
           <div class="between" style="align-items:flex-start;">
@@ -1446,6 +2272,17 @@
           </div>
 
           ${c.photoUrl ? `<img src="${c.photoUrl}" alt="Meal preview" class="photo-preview" />` : ''}
+
+          <div class="grid-4">
+            ${MEAL_CATEGORIES.map(cat => `
+              <button class="chip chip-dark ${c.category === cat ? 'active' : ''}" style="text-align:center;padding:5px 2px;font-size:11px;" onclick="setClarifierCategory('${cat}')">${cat}</button>
+            `).join('')}
+          </div>
+
+          <div class="between" style="background:rgba(255,255,255,0.06);padding:8px 10px;border-radius:12px;">
+            <span style="font-size:11.5px;color:var(--slate-300);font-weight:700;">Time Eaten</span>
+            <input type="time" class="input input-sm" style="width:auto;min-width:120px;background:#fff;" value="${escapeHtml(c.time24)}" onchange="activeClarifier.time24=this.value" />
+          </div>
 
           <div class="grid-2" style="background:rgba(255,255,255,0.06);padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,0.08);">
             <div>
@@ -1474,10 +2311,170 @@
           </div>
 
           <button class="btn btn-emerald btn-full" onclick="saveClarifiedMeal()">
-            Save Meal to Today (${live.calories} kcal · ${live.satFat}g sat fat)
+            Save ${escapeHtml(c.category)} (${live.calories} kcal · ${live.satFat}g sat fat)
           </button>
         </section>
       `;
+    }
+
+    function setClarifierCategory(cat) {
+      if (!activeClarifier) return;
+      activeClarifier.category = cat;
+      render();
+    }
+
+    function selectClarifierAnswer(qIdx, oIdx) {
+      if (!activeClarifier) return;
+      activeClarifier.questions[qIdx].selectedIndex = oIdx;
+      render();
+    }
+
+    function cancelClarifier() {
+      activeClarifier = null;
+      render();
+    }
+
+    function saveClarifiedMeal() {
+      if (!activeClarifier) return;
+      const live = computeClarifiedNumbers(activeClarifier);
+      const d = getDay();
+      const time24 = activeClarifier.time24 || getTime24Now();
+      d.meals.push({
+        id: 'm_' + Date.now(),
+        category: activeClarifier.category || getDefaultMealCategory(),
+        time24,
+        time: formatTime12(time24),
+        name: activeClarifier.name,
+        calories: live.calories,
+        satFat: live.satFat,
+        totalFat: round1(activeClarifier.totalFat || 0),
+        protein: round1(activeClarifier.protein || 0),
+        carbs: round1(activeClarifier.carbs || 0),
+        fiber: round1(activeClarifier.fiber || 0),
+        sugar: round1(activeClarifier.sugar || 0),
+        sodium: round0(activeClarifier.sodium || 0)
+      });
+      activeClarifier = null;
+      persistData();
+      render();
+      showToast(`Saved meal: ${live.calories} kcal (${live.satFat}g sat fat).`);
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const maxW = 1024;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            resolve({ dataUrl, base64: dataUrl.split(',')[1] });
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleMealPhotoSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      event.target.value = '';
+
+      try {
+        const { dataUrl, base64 } = await compressImageFile(file);
+        if (!secrets.geminiApiKey || secrets.geminiApiKey.trim().length < 10) {
+          showToast('Add your Gemini API key in Settings to scan photos.', 'ocean');
+          return;
+        }
+
+        photoAnalyzing = true;
+        render();
+
+        const model = secrets.geminiModel || 'gemini-3.8-flash';
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
+        const prompt = `You are a heart-healthy nutrition assistant. Analyze this photo of either a food nutrition label/package OR a plated meal.
+Return ONLY valid JSON with this exact structure:
+{
+  "name": "Concise meal or product name",
+  "baseCalories": 450,
+  "baseSatFat": 4.0,
+  "totalFat": 14.0,
+  "protein": 28,
+  "carbs": 42,
+  "fiber": 6,
+  "sugar": 5,
+  "sodium": 520,
+  "note": "One short heart-healthy note (mentioning saturated fat if relevant)",
+  "questions": [
+    {
+      "prompt": "Short tap-to-answer clarification question (cooking oil/butter, sauce/dressing, portion eaten, or plate section)",
+      "selectedIndex": 0,
+      "options": [
+        { "label": "Most likely default", "calDelta": 0, "satFatDelta": 0 },
+        { "label": "Alternative option", "calDelta": 90, "satFatDelta": 3 },
+        { "label": "Lighter option", "calDelta": -60, "satFatDelta": -2 }
+      ]
+    }
+  ]
+}
+Include 2 to 3 helpful clarification questions with numeric calDelta and satFatDelta values.`;
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': secrets.geminiApiKey.trim()
+          },
+          body: JSON.stringify({
+            contents: [{
+              role: 'user',
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: 'image/jpeg', data: base64 } }
+              ]
+            }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`Gemini API ${res.status}: ${errText.slice(0, 120)}`);
+        }
+
+        const json = await res.json();
+        const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('Empty response from Gemini');
+
+        const parsed = JSON.parse(rawText);
+        parsed.photoUrl = dataUrl;
+        parsed.category = getDefaultMealCategory();
+        parsed.time24 = getTime24Now();
+        (parsed.questions || []).forEach(q => { if (typeof q.selectedIndex !== 'number') q.selectedIndex = 0; });
+        activeClarifier = parsed;
+        photoAnalyzing = false;
+        render();
+        showToast('Photo analyzed! Tap answers below to refine.');
+      } catch (err) {
+        photoAnalyzing = false;
+        render();
+        showToast(`Photo scan failed: ${err.message}`, 'amber');
+      }
     }
 
     // =========================================================================
@@ -1493,7 +2490,6 @@
       const milestones = [180, 175, 170, 165, 160];
 
       return `
-        <!-- Weight Summary -->
         <section class="card card-navy">
           <div class="between">
             <div>
@@ -1507,10 +2503,9 @@
           </div>
         </section>
 
-        <!-- 18-Week Weight Trend Chart (SVG) -->
         <section class="card">
           <div class="between" style="margin-bottom:8px;">
-            <div class="card-title">18-Week Glide Path & Trend</div>
+            <div class="card-title">18-Week Glide Path &amp; Trend</div>
             <div class="row" style="font-size:10.5px;font-weight:700;color:var(--slate-500);">
               <span style="color:var(--slate-400);">--- Glide</span>
               <span style="color:var(--emerald-600);">— 7d Trend</span>
@@ -1519,7 +2514,6 @@
           ${buildWeightSVG(sorted, goalW)}
         </section>
 
-        <!-- Log New Weigh-In -->
         <section class="card stack-sm">
           <div class="card-title">Log Weigh-In</div>
           <div class="row">
@@ -1542,7 +2536,6 @@
           ` : ''}
         </section>
 
-        <!-- 5-lb Milestone Badges Shelf -->
         <section class="card">
           <div class="card-title" style="margin-bottom:10px;">5-lb Milestone Shelf</div>
           <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">
@@ -1560,10 +2553,9 @@
           </div>
         </section>
 
-        <!-- Favorite Shirts & Summer Fit Checklist -->
         <section class="card stack">
           <div>
-            <div class="card-title">Favorite Shirts & Summer Fit</div>
+            <div class="card-title">Favorite Shirts &amp; Summer Fit</div>
             <div class="card-sub">Track the classic shirts you're excited to wear comfortably again.</div>
           </div>
           <div class="stack-sm">
@@ -1605,8 +2597,7 @@
       };
       const yOf = (w) => pT + ((maxW - w) / Math.max(1, maxW - minW)) * (H - pT - pB);
 
-      // 7-day rolling average line
-      const trendPts = sorted.map((pt, i) => {
+      const trendPts = sorted.map((pt) => {
         const ptMs = new Date(pt.date + 'T00:00:00').getTime();
         const win = sorted.filter(o => {
           const om = new Date(o.date + 'T00:00:00').getTime();
@@ -1624,18 +2615,11 @@
             <line x1="${pL}" y1="${yOf(t)}" x2="${W - pR}" y2="${yOf(t)}" stroke="#e2e8f0" stroke-width="1" />
             <text x="${pL - 6}" y="${yOf(t) + 3}" text-anchor="end" font-size="9.5" fill="#94a3b8" font-weight="700">${t}</text>
           `).join('')}
-
-          <!-- Ideal Glide Path -->
           <line x1="${xOf(startStr)}" y1="${yOf(185.4)}" x2="${xOf(endStr)}" y2="${yOf(goalW)}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" />
-
-          <!-- 7-Day Rolling Trend -->
           ${sorted.length > 1 ? `<polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${trendPts}" />` : ''}
-
-          <!-- Individual Weigh-in Dots -->
           ${sorted.map(pt => `
             <circle cx="${xOf(pt.date).toFixed(1)}" cy="${yOf(pt.weight).toFixed(1)}" r="3.8" fill="#0f172a" stroke="#fff" stroke-width="1.5" />
           `).join('')}
-
           <text x="${pL}" y="${H - 4}" font-size="9.5" fill="#64748b" font-weight="700">Dec 26</text>
           <text x="${(pL + W - pR) / 2}" y="${H - 4}" text-anchor="middle" font-size="9.5" fill="#64748b" font-weight="700">Mar 1</text>
           <text x="${W - pR}" y="${H - 4}" text-anchor="end" font-size="9.5" fill="#0284c7" font-weight="800">May 1</text>
@@ -1660,7 +2644,6 @@
       ];
 
       return `
-        <!-- Dynamic Status Banner -->
         <section class="card card-navy stack">
           <div class="between" style="align-items:flex-start;">
             <div>
@@ -1687,7 +2670,6 @@
           ` : ''}
         </section>
 
-        <!-- Customizable Weekday Lock -->
         <section class="card stack-sm">
           <div class="card-title">Alcohol-Free Weekday Lock</div>
           <div class="card-sub">Tap any day to toggle Alcohol-Free vs. Light Drink Window.</div>
@@ -1704,7 +2686,6 @@
           </div>
         </section>
 
-        <!-- Quick-Log <= 95 kcal Light Drinks -->
         <section class="card stack">
           <div>
             <div class="card-title">Quick-Log Light Drinks (≤95 kcal)</div>
@@ -1743,7 +2724,6 @@
           ` : ''}
         </section>
 
-        <!-- Post-Drink Snack Shield Card -->
         <section class="card" style="background:${day.kitchenClosed ? 'var(--emerald-50)' : '#fff'};border-color:${day.kitchenClosed ? 'rgba(16,185,129,0.4)' : 'var(--slate-200)'};">
           <div class="between">
             <div>
@@ -1766,6 +2746,7 @@
 
     function closeModal() {
       document.getElementById('modal-backdrop').classList.remove('open');
+      mealDraft = null;
       clearInterval(moveTimer.interval);
       moveTimer.running = false;
       clearInterval(breathTimer.interval);
@@ -1947,7 +2928,7 @@
               ${d.stress.notes.map(n => `<div style="font-size:12px;padding:7px 10px;border-radius:10px;background:var(--slate-100);">${escapeHtml(n.text)} <span class="muted">(${n.time})</span></div>`).join('')}
             </div>
           ` : ''}
-          <button class="btn btn-emerald btn-full" onclick="completeStressReset()">Save & Complete Stress Reset</button>
+          <button class="btn btn-emerald btn-full" onclick="completeStressReset()">Save &amp; Complete Stress Reset</button>
         </div>
       `);
     }
@@ -2022,7 +3003,7 @@
               ? `<strong>Gentle 3-Day Smooth Adjustment:</strong> We can gently spread today's ${overage} kcal overage across the next 3 days (<strong>-${spread} kcal/day</strong>) so your 7-day bank stays right on pace.`
               : `<strong>You're in a great spot:</strong> Lock in a calm, heart-healthy next meal—like grilled chicken or salmon with veggies and a glass of water.`}
           </div>
-          <button class="btn btn-emerald btn-full" onclick="applyNextMealReset(${spread})">Reset & Move Forward</button>
+          <button class="btn btn-emerald btn-full" onclick="applyNextMealReset(${spread})">Reset &amp; Move Forward</button>
         </div>
       `);
     }
@@ -2068,295 +3049,6 @@
       closeModal();
       render();
       showToast('Motivation anchors updated.');
-    }
-
-    // =========================================================================
-    // MEALS, CLIENT-SIDE COMPRESSION & LIVE GEMINI VISION API
-    // =========================================================================
-    const DEMO_CLARIFIERS = {
-      label: {
-        name: 'Protein Bar & Toasted Bagel (Label)',
-        note: 'Nutrition label + bagel estimate. Adjust spread for saturated fat.',
-        baseCalories: 470,
-        baseSatFat: 5.5,
-        protein: 24,
-        questions: [
-          {
-            prompt: 'What spread is on the bagel?',
-            selectedIndex: 0,
-            options: [
-              { label: 'Light cream cheese (1 tbsp)', calDelta: 0, satFatDelta: 0 },
-              { label: 'Regular cream cheese (2 tbsp)', calDelta: 70, satFatDelta: 3.5 },
-              { label: 'No spread / dry', calDelta: -40, satFatDelta: -2.0 }
-            ]
-          },
-          {
-            prompt: 'How much of the bagel did you eat?',
-            selectedIndex: 0,
-            options: [
-              { label: 'Whole bagel (100%)', calDelta: 0, satFatDelta: 0 },
-              { label: 'Half bagel (50%)', calDelta: -135, satFatDelta: -1.0 }
-            ]
-          }
-        ]
-      },
-      chicken: {
-        name: 'Grilled Chicken, Rice & Veggies',
-        note: 'Great heart-healthy lean protein base. Cooking oil/butter drives saturated fat.',
-        baseCalories: 520,
-        baseSatFat: 2.5,
-        protein: 44,
-        questions: [
-          {
-            prompt: 'How was the chicken & veggies cooked?',
-            selectedIndex: 0,
-            options: [
-              { label: 'Olive oil / grilled', calDelta: 0, satFatDelta: 0 },
-              { label: 'Cooked in butter', calDelta: 95, satFatDelta: 6.0 },
-              { label: 'Air-fried / dry', calDelta: -45, satFatDelta: -0.5 }
-            ]
-          },
-          {
-            prompt: 'Portion of plate eaten?',
-            selectedIndex: 0,
-            options: [
-              { label: '100% of plate', calDelta: 0, satFatDelta: 0 },
-              { label: '75% of plate', calDelta: -130, satFatDelta: -0.5 }
-            ]
-          }
-        ]
-      },
-      buffalo: {
-        name: 'Buffalo Chicken Salad / Panini',
-        note: 'Watch creamy dressings & cheese—they are the main saturated fat sources.',
-        baseCalories: 560,
-        baseSatFat: 6.5,
-        protein: 38,
-        questions: [
-          {
-            prompt: 'Which dressing or sauce did you use?',
-            selectedIndex: 0,
-            options: [
-              { label: 'Light vinaigrette / buffalo only', calDelta: 0, satFatDelta: 0 },
-              { label: 'Ranch / Blue cheese (3 tbsp)', calDelta: 150, satFatDelta: 3.5 },
-              { label: 'Half dressing on side', calDelta: 65, satFatDelta: 1.5 }
-            ]
-          },
-          {
-            prompt: 'Was the chicken grilled or breaded?',
-            selectedIndex: 0,
-            options: [
-              { label: 'Grilled chicken', calDelta: 0, satFatDelta: 0 },
-              { label: 'Crispy / breaded', calDelta: 130, satFatDelta: 2.5 }
-            ]
-          }
-        ]
-      }
-    };
-
-    function loadDemoClarifier(key) {
-      activeClarifier = JSON.parse(JSON.stringify(DEMO_CLARIFIERS[key]));
-      render();
-    }
-
-    function selectClarifierAnswer(qIdx, oIdx) {
-      if (!activeClarifier) return;
-      activeClarifier.questions[qIdx].selectedIndex = oIdx;
-      render();
-    }
-
-    function cancelClarifier() {
-      activeClarifier = null;
-      render();
-    }
-
-    function saveClarifiedMeal() {
-      if (!activeClarifier) return;
-      const live = computeClarifiedNumbers(activeClarifier);
-      const d = getDay();
-      d.meals.push({
-        id: 'm_' + Date.now(),
-        name: activeClarifier.name,
-        calories: live.calories,
-        satFat: live.satFat,
-        protein: activeClarifier.protein || 0,
-        time: formatTimeNow()
-      });
-      activeClarifier = null;
-      persistData();
-      render();
-      showToast(`Saved meal: ${live.calories} kcal (${live.satFat}g sat fat).`);
-    }
-
-    function compressImageFile(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onerror = reject;
-          img.onload = () => {
-            const maxW = 1024;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxW) {
-              h = Math.round((h * maxW) / w);
-              w = maxW;
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-            resolve({ dataUrl, base64: dataUrl.split(',')[1] });
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function handleMealPhotoSelect(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      event.target.value = '';
-
-      try {
-        const { dataUrl, base64 } = await compressImageFile(file);
-        if (!secrets.geminiApiKey || secrets.geminiApiKey.trim().length < 10) {
-          activeClarifier = JSON.parse(JSON.stringify(DEMO_CLARIFIERS.chicken));
-          activeClarifier.photoUrl = dataUrl;
-          activeClarifier.name = 'Photo Preview (Add Gemini Key in Settings for Live AI)';
-          render();
-          showToast('Add your free Gemini API key in Settings for live photo scanning.', 'ocean');
-          return;
-        }
-
-        photoAnalyzing = true;
-        render();
-
-        const model = secrets.geminiModel || 'gemini-3.8-flash';
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-
-
-        const prompt = `You are a heart-healthy nutrition assistant. Analyze this photo of either a food nutrition label/package OR a plated meal.
-Return ONLY valid JSON with this exact structure:
-{
-  "name": "Concise meal or product name",
-  "baseCalories": 450,
-  "baseSatFat": 4.0,
-  "protein": 28,
-  "note": "One short heart-healthy note (mentioning saturated fat if relevant)",
-  "questions": [
-    {
-      "prompt": "Short tap-to-answer clarification question (cooking oil/butter, sauce/dressing, portion eaten, or plate section)",
-      "selectedIndex": 0,
-      "options": [
-        { "label": "Most likely default", "calDelta": 0, "satFatDelta": 0 },
-        { "label": "Alternative option", "calDelta": 90, "satFatDelta": 3 },
-        { "label": "Lighter option", "calDelta": -60, "satFatDelta": -2 }
-      ]
-    }
-  ]
-}
-Include 2 to 3 helpful clarification questions with integer calDelta and satFatDelta values.`;
-
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': secrets.geminiApiKey.trim()
-          },
-          body: JSON.stringify({
-            contents: [{
-              role: 'user',
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: 'image/jpeg', data: base64 } }
-              ]
-            }],
-            generationConfig: { responseMimeType: 'application/json' }
-          })
-        });
-
-        if (!res.ok) {
-          const errText = await res.text();
-          throw new Error(`Gemini API ${res.status}: ${errText.slice(0, 120)}`);
-        }
-
-        const json = await res.json();
-        const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) throw new Error('Empty response from Gemini');
-
-        const parsed = JSON.parse(rawText);
-        parsed.photoUrl = dataUrl;
-        (parsed.questions || []).forEach(q => { if (typeof q.selectedIndex !== 'number') q.selectedIndex = 0; });
-        activeClarifier = parsed;
-        photoAnalyzing = false;
-        render();
-        showToast('Photo analyzed! Tap answers below to refine.');
-      } catch (err) {
-        photoAnalyzing = false;
-        render();
-        showToast(`Photo scan failed: ${err.message}`, 'amber');
-      }
-    }
-
-    function openManualMealModal(editId = null) {
-      const d = getDay();
-      const existing = editId ? d.meals.find(m => m.id === editId) : null;
-      openModal(`
-        <div class="stack">
-          <div class="between">
-            <div class="card-title">${existing ? 'Edit Meal' : 'Quick Manual Meal'}</div>
-            <button class="btn btn-sm btn-soft" onclick="closeModal()">✕</button>
-          </div>
-          <div>
-            <label class="label">Meal Name</label>
-            <input id="mm-name" type="text" class="input" placeholder="e.g., Salmon, Brown Rice & Broccoli" value="${existing ? escapeHtml(existing.name) : ''}" />
-          </div>
-          <div class="grid-2">
-            <div>
-              <label class="label">Calories (kcal)</label>
-              <input id="mm-cal" type="number" class="input" placeholder="520" value="${existing ? existing.calories : ''}" />
-            </div>
-            <div>
-              <label class="label">Saturated Fat (g)</label>
-              <input id="mm-sat" type="number" step="0.5" class="input" placeholder="3.5" value="${existing ? existing.satFat : ''}" />
-            </div>
-          </div>
-          <button class="btn btn-primary btn-full" onclick="saveManualMeal('${editId || ''}')">${existing ? 'Update Meal' : 'Save Meal'}</button>
-        </div>
-      `);
-    }
-
-    function saveManualMeal(editId) {
-      const name = document.getElementById('mm-name').value.trim();
-      const calories = parseInt(document.getElementById('mm-cal').value, 10);
-      const satFat = parseFloat(document.getElementById('mm-sat').value || '0');
-      if (!name || isNaN(calories)) {
-        showToast('Please enter a meal name and calories.', 'amber');
-        return;
-      }
-      const d = getDay();
-      if (editId) {
-        const m = d.meals.find(x => x.id === editId);
-        if (m) { m.name = name; m.calories = calories; m.satFat = satFat; }
-      } else {
-        d.meals.push({ id: 'm_' + Date.now(), name, calories, satFat, time: formatTimeNow() });
-      }
-      persistData();
-      closeModal();
-      render();
-      showToast(`${editId ? 'Updated' : 'Logged'} ${name} (${calories} kcal).`);
-    }
-
-    function deleteMeal(id) {
-      const d = getDay();
-      d.meals = d.meals.filter(m => m.id !== id);
-      persistData();
-      render();
     }
 
     // =========================================================================
@@ -2445,8 +3137,8 @@ Include 2 to 3 helpful clarification questions with integer calDelta and satFatD
             <p style="font-size:13px;color:var(--slate-600);line-height:1.5;">
               No shame—honest tracking always beats hiding it. Would you like to skip this drink and keep your streak, or log <strong>${escapeHtml(name)} (${cals} kcal)</strong> and activate the Snack Shield?
             </p>
-            <button class="btn btn-emerald btn-full" onclick="closeModal();showToast('Skipped drink—great self-control!')">Skip Drink & Keep Streak</button>
-            <button class="btn btn-soft btn-full" onclick="commitDrink('${escapeHtml(name)}', ${cals})">Log Honestly & Open Snack Shield</button>
+            <button class="btn btn-emerald btn-full" onclick="closeModal();showToast('Skipped drink—great self-control!')">Skip Drink &amp; Keep Streak</button>
+            <button class="btn btn-soft btn-full" onclick="commitDrink('${escapeHtml(name)}', ${cals})">Log Honestly &amp; Open Snack Shield</button>
           </div>
         `);
       } else {
@@ -2492,7 +3184,6 @@ Include 2 to 3 helpful clarification questions with integer calDelta and satFatD
           </div>
           <div class="card-title">Interrupt the Drink → Snack Cue</div>
 
-          <!-- Step 1 -->
           <div style="padding:12px;border-radius:14px;background:var(--ocean-50);border:1px solid rgba(2,132,199,0.22);" class="between">
             <div>
               <div style="font-size:13px;font-weight:800;">1. Drink 16 oz Cold Water Now</div>
@@ -2501,16 +3192,14 @@ Include 2 to 3 helpful clarification questions with integer calDelta and satFatD
             <button class="btn btn-sm btn-primary" onclick="addWater(2);this.textContent='Done ✓';this.disabled=true;">Check</button>
           </div>
 
-          <!-- Step 2 -->
           <div class="stack-sm">
             <div style="font-size:12.5px;font-weight:800;">2. Hunger vs. Habit — Pre-Approved Options:</div>
             <button class="chip" style="text-align:left;padding:9px 12px;" onclick="logShieldSwap('Sparkling Water + Lime', 0, 0)">🍋 Sparkling Water + Lime (0 kcal · 0g sat fat)</button>
-            <button class="chip" style="text-align:left;padding:9px 12px;" onclick="logShieldSwap('Pickles & Crisp Veggies', 35, 0)">🥒 Pickles & Crisp Veggies (35 kcal · 0g sat fat)</button>
+            <button class="chip" style="text-align:left;padding:9px 12px;" onclick="logShieldSwap('Pickles & Crisp Veggies', 35, 0)">🥒 Pickles &amp; Crisp Veggies (35 kcal · 0g sat fat)</button>
             <button class="chip" style="text-align:left;padding:9px 12px;" onclick="logShieldSwap('Air-Popped Popcorn (3 cups)', 95, 0)">🍿 Air-Popped Popcorn (95 kcal · 0g sat fat)</button>
             <button class="chip" style="text-align:left;padding:9px 12px;" onclick="showToast('Great awareness—just the alcohol cue, not real hunger!','ocean')">🧠 Not hungry — just the alcohol cue</button>
           </div>
 
-          <!-- Step 3 -->
           <button class="btn btn-emerald btn-full" style="padding:14px;" onclick="lockKitchenClosed()">
             3. Kitchen Closed for the Night ✓
           </button>
@@ -2521,7 +3210,8 @@ Include 2 to 3 helpful clarification questions with integer calDelta and satFatD
     function logShieldSwap(name, cals, satFat) {
       const d = getDay();
       if (cals > 0) {
-        d.meals.push({ id: 'm_' + Date.now(), name, calories: cals, satFat, time: formatTimeNow() });
+        const time24 = getTime24Now();
+        d.meals.push({ id: 'm_' + Date.now(), category: 'Snack', time24, time: formatTime12(time24), name, calories: cals, satFat });
         persistData();
       }
       showToast(`Smart low-sat-fat choice: ${name}.`);
@@ -2553,26 +3243,24 @@ create policy "Allow anon sync" on public.health_sync
       openModal(`
         <div class="stack">
           <div class="between">
-            <div class="card-title" style="font-size:17px;">Settings & Cloud Sync</div>
+            <div class="card-title" style="font-size:17px;">Settings &amp; Cloud Sync</div>
             <button class="btn btn-sm btn-soft" onclick="closeModal()">✕</button>
           </div>
 
-          <!-- Section A: Gemini AI -->
           <div class="card" style="padding:13px;background:var(--slate-50);">
             <div class="card-title" style="font-size:14px;margin-bottom:8px;">A. Gemini AI Meal Scanner</div>
             <div class="stack-sm">
-                            <div>
+              <div>
                 <label class="label">Gemini API Key (stored only on this device)</label>
                 <input id="set-gem-key" type="password" class="input" placeholder="AQ...." value="${escapeHtml(secrets.geminiApiKey)}" />
               </div>
               <div>
-                <label class="label">Vision Model</label>
+                <label class="label">Vision &amp; Nutrition Model</label>
                 <select id="set-gem-model" class="select">
                   <option value="gemini-3.8-flash" ${secrets.geminiModel === 'gemini-3.8-flash' ? 'selected' : ''}>gemini-3.8-flash (Recommended)</option>
                   <option value="gemini-3.5-flash-lite" ${secrets.geminiModel === 'gemini-3.5-flash-lite' ? 'selected' : ''}>gemini-3.5-flash-lite (Fast / High Limit)</option>
                 </select>
               </div>
-
               <div class="row">
                 <button class="btn btn-primary btn-sm" style="flex:1;" onclick="saveGeminiSettings()">Save Key</button>
                 <button class="btn btn-soft btn-sm" onclick="testGeminiKey()">Test API Key</button>
@@ -2581,7 +3269,6 @@ create policy "Allow anon sync" on public.health_sync
             </div>
           </div>
 
-          <!-- Section B: Supabase Cloud Sync -->
           <div class="card" style="padding:13px;background:var(--slate-50);">
             <div class="between" style="margin-bottom:8px;">
               <div class="card-title" style="font-size:14px;">B. Supabase Sync (iPhone ↔ PC)</div>
@@ -2593,8 +3280,8 @@ create policy "Allow anon sync" on public.health_sync
                 <input id="set-sb-url" type="url" class="input" placeholder="https://xxxx.supabase.co" value="${escapeHtml(secrets.supabaseUrl)}" />
               </div>
               <div>
-                <label class="label">Supabase Anon Public Key</label>
-                <input id="set-sb-key" type="password" class="input" placeholder="eyJhbGci..." value="${escapeHtml(secrets.supabaseAnonKey)}" />
+                <label class="label">Supabase Publishable Key</label>
+                <input id="set-sb-key" type="password" class="input" placeholder="sb_publishable_..." value="${escapeHtml(secrets.supabaseAnonKey)}" />
               </div>
               <div class="grid-2">
                 <div>
@@ -2609,7 +3296,7 @@ create policy "Allow anon sync" on public.health_sync
                 </div>
               </div>
               <div class="grid-3">
-                <button class="btn btn-primary btn-sm" onclick="saveAndTestSupabase()">Save & Test</button>
+                <button class="btn btn-primary btn-sm" onclick="saveAndTestSupabase()">Save &amp; Test</button>
                 <button class="btn btn-soft btn-sm" onclick="pushToSupabase(false)">Push Now</button>
                 <button class="btn btn-soft btn-sm" onclick="pullFromSupabase(false)">Pull Now</button>
               </div>
@@ -2622,10 +3309,9 @@ create policy "Allow anon sync" on public.health_sync
             </div>
           </div>
 
-          <!-- Section C: Backup & Restore -->
           <div class="card" style="padding:13px;background:var(--slate-50);">
-            <div class="card-title" style="font-size:14px;margin-bottom:6px;">C. Backup & Restore (JSON)</div>
-            <div class="card-sub" style="margin-bottom:8px;">Exports all logs & weights (excludes API/Supabase keys).</div>
+            <div class="card-title" style="font-size:14px;margin-bottom:6px;">C. Backup &amp; Restore (JSON)</div>
+            <div class="card-sub" style="margin-bottom:8px;">Exports all logs, weights &amp; saved foods (excludes API/Supabase keys).</div>
             <div class="grid-2">
               <button class="btn btn-navy btn-sm" onclick="downloadBackupJson()">Download Backup</button>
               <label class="btn btn-soft btn-sm" style="cursor:pointer;">
@@ -2636,7 +3322,6 @@ create policy "Allow anon sync" on public.health_sync
             <button class="btn btn-soft btn-sm btn-full" style="margin-top:8px;" onclick="downloadAppIconPng()">Download icon-180.png (Optional for GitHub)</button>
           </div>
 
-          <!-- Section D: Personal Targets -->
           <div class="card" style="padding:13px;background:var(--slate-50);">
             <div class="card-title" style="font-size:14px;margin-bottom:8px;">D. Personal Targets</div>
             <div class="grid-2">
@@ -2674,7 +3359,7 @@ create policy "Allow anon sync" on public.health_sync
       showToast('Gemini settings saved locally.');
     }
 
-        async function testGeminiKey() {
+    async function testGeminiKey() {
       saveGeminiSettings();
       const st = document.getElementById('gem-test-status');
       if (!secrets.geminiApiKey) {
@@ -2697,12 +3382,11 @@ create policy "Allow anon sync" on public.health_sync
           const detail = errData?.error?.message ? ` — ${errData.error.message}` : '';
           throw new Error(`HTTP ${res.status}${detail}`);
         }
-        if (st) { st.style.color = 'var(--emerald-600)'; st.textContent = `✓ API Key valid (${secrets.geminiModel}) and ready for meal photos!`; }
+        if (st) { st.style.color = 'var(--emerald-600)'; st.textContent = `✓ API Key valid (${secrets.geminiModel}) and ready!`; }
       } catch (e) {
         if (st) { st.style.color = 'var(--amber-600)'; st.textContent = `Key test failed: ${e.message}`; }
       }
     }
-
 
     function readSupabaseInputs() {
       const urlEl = document.getElementById('set-sb-url');
@@ -2721,7 +3405,7 @@ create policy "Allow anon sync" on public.health_sync
 
     async function pushToSupabase(silent = false) {
       if (!secrets.supabaseUrl || !secrets.supabaseAnonKey) {
-        if (!silent) showToast('Enter Supabase URL and Anon Key first.', 'amber');
+        if (!silent) showToast('Enter Supabase URL and Publishable Key first.', 'amber');
         return;
       }
       syncStatus = 'syncing';
@@ -2731,14 +3415,13 @@ create policy "Allow anon sync" on public.health_sync
 
       try {
         const endpoint = `${secrets.supabaseUrl}/rest/v1/health_sync`;
-             const res = await fetch(endpoint, {
-       method: 'POST',
-       headers: {
-         'Content-Type': 'application/json',
-         'apikey': secrets.supabaseAnonKey,
-         'Prefer': 'resolution=merge-duplicates'
-       },
-
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': secrets.supabaseAnonKey,
+            'Prefer': 'resolution=merge-duplicates'
+          },
           body: JSON.stringify({
             id: secrets.syncProfileId || 'ryan-main',
             payload: appData,
@@ -2759,30 +3442,34 @@ create policy "Allow anon sync" on public.health_sync
       }
     }
 
-     async function pullFromSupabase(silent = false) {
-   if (!silent) readSupabaseInputs();
-   if (!secrets.supabaseUrl || !secrets.supabaseAnonKey) {
-     if (!silent) showToast('Enter Supabase URL and Anon Key first.', 'amber');
-     return;
-   }
-   syncStatus = 'syncing';
-   updateSyncPill();
-   try {
-     const id = encodeURIComponent(secrets.syncProfileId || 'ryan-main');
-     const endpoint = `${secrets.supabaseUrl}/rest/v1/health_sync?id=eq.${id}&select=payload,updated_at`;
-     const res = await fetch(endpoint, {
-       headers: {
-         'apikey': secrets.supabaseAnonKey
-       }
-     });
-
+    async function pullFromSupabase(silent = false) {
+      if (!silent) readSupabaseInputs();
+      if (!secrets.supabaseUrl || !secrets.supabaseAnonKey) {
+        if (!silent) showToast('Enter Supabase URL and Publishable Key first.', 'amber');
+        return;
+      }
+      syncStatus = 'syncing';
+      updateSyncPill();
+      try {
+        const id = encodeURIComponent(secrets.syncProfileId || 'ryan-main');
+        const endpoint = `${secrets.supabaseUrl}/rest/v1/health_sync?id=eq.${id}&select=payload,updated_at`;
+        const res = await fetch(endpoint, {
+          headers: {
+            'apikey': secrets.supabaseAnonKey
+          }
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const rows = await res.json();
         if (rows && rows.length > 0 && rows[0].payload) {
           const cloudTime = new Date(rows[0].updated_at || 0).getTime();
           const localTime = new Date(appData.updatedAt || 0).getTime();
           if (!silent || cloudTime > localTime) {
-            appData = { ...createDefaultData(), ...rows[0].payload };
+            const payload = rows[0].payload;
+            appData = {
+              ...createDefaultData(),
+              ...payload,
+              savedFoods: Array.isArray(payload.savedFoods) ? payload.savedFoods : (appData.savedFoods || [])
+            };
             persistData(false);
             render();
             if (!silent) showToast('Pulled latest data from Supabase!');
@@ -2835,7 +3522,11 @@ create policy "Allow anon sync" on public.health_sync
           if (!parsed || typeof parsed !== 'object' || !parsed.targets) {
             throw new Error('Invalid backup file structure');
           }
-          appData = { ...createDefaultData(), ...parsed };
+          appData = {
+            ...createDefaultData(),
+            ...parsed,
+            savedFoods: Array.isArray(parsed.savedFoods) ? parsed.savedFoods : []
+          };
           persistData();
           closeModal();
           render();
